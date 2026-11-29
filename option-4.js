@@ -26,7 +26,7 @@
   var facts = [
     ['What', 'Your IRS income tax records (account, return and wage & income transcripts) for tax years 2025 through 2029 (last year, this year and the next three), which Tax Guardian, LLC requests using IRS Form 8821.', 'records', 'What',
       ' <button type="button" class="link" data-open="records">Records we\'ll check, and why</button>'],
-    ['Sharing', 'LifeLock (Gen Digital Inc.) shares your name, address, date of birth and SSN with Tax Guardian to set this up. Tax Guardian sends LifeLock alerts about what it finds in your IRS records, which can include record details such as a changed address or an unfamiliar employer.', 'gen', 'Sharing'],
+    ['Sharing', 'Tax Guardian sends Gen Digital Inc. (LifeLock) alerts about what it finds in your IRS records, which can include record details such as a changed address or an unfamiliar employer.', 'gen', 'Sharing'],
     ['Purpose', kt.purpose.value, 'gen', 'Purpose'],
     ['Limits', 'Read-only. Tax Guardian can\'t file or change anything with the IRS.', 'read-only', 'Limits'],
     ['How long', kt.duration.value, 'duration', 'How long'],

@@ -428,7 +428,7 @@
   var whyLifeLock = {
     status: 'DRAFT UX COPY: restates "Designated recipients" from the current consent. Not legal text.',
     title: 'Why LifeLock needs this',
-    intro: 'If you agree, Tax Guardian shares your tax information with Gen Digital Inc., the company behind LifeLock, and the service providers working for it. It is shared for these purposes:',
+    intro: 'If you agree, Tax Guardian shares your tax information with Gen Digital Inc. (LifeLock) and the service providers working for it. It is shared for these purposes:',
     purposes: [
       { title: 'Watch for tax fraud', body: 'Check your IRS records for signs of identity theft, tax returns filed without your OK, and other suspicious activity.' },
       { title: 'Keep you informed', body: 'Send you alerts and reports, such as refund status, balance and payment changes, and IRS audit, examination or collection notices.' },
@@ -492,15 +492,15 @@
      ------------------------------------------------------------------------ */
   var genData = {
     status: 'DRAFT UX COPY (brief §0b.5): reframed Gen data flow. Not legal text; the full consent\'s data list is unchanged.',
-    setup: 'LifeLock shares your name, address, date of birth and SSN with Tax Guardian to set this up.',
+    setup: '',   /* round 4: LifeLock's own consent covers sending identifiers to Tax Guardian; not part of this consent */
     alerts: 'Tax Guardian sends LifeLock alerts about what it finds in your IRS records.',
     findings: 'Alerts can include details from those records, such as a changed address or an unfamiliar employer.',
     /* All three, as one surface paragraph. */
-    sentence: 'LifeLock shares your name, address, date of birth and SSN with Tax Guardian to set this up. Tax Guardian sends LifeLock alerts about what it finds in your IRS records, which can include details such as a changed address or an unfamiliar employer.'
+    sentence: 'Tax Guardian sends LifeLock alerts about what it finds in your IRS records, which can include details such as a changed address or an unfamiliar employer.'
   };
 
   var keyTerms = [
-    { details: 'gen', id: 'recipient', label: 'Shared with', value: 'Gen Digital Inc. (the company behind LifeLock) and the service providers acting on its behalf.' },
+    { details: 'gen', id: 'recipient', label: 'Shared with', value: 'Gen Digital Inc. (LifeLock) and the service providers acting on its behalf.' },
     /* Reframed per §0b.5 (was: the consent's data list). DRAFT. */
     { details: 'gen', id: 'data', label: 'What', value: genData.sentence },
     { details: 'gen', id: 'purpose', label: 'Purpose', value: 'To monitor your IRS records for identity theft and fraud; send you alerts and reports; support enrollment, customer support and identity restoration; and keep those services secure.' },
@@ -551,7 +551,7 @@
               [
                 "What it does",
                 "Lets Tax Guardian, LLC view your IRS tax records, read-only, using IRS Form 8821 (Tax Information Authorization).",
-                "Lets Tax Guardian, LLC use your tax return information to monitor your IRS account, and share it with Gen Digital Inc., the company behind LifeLock."
+                "Lets Tax Guardian, LLC use your tax return information to monitor your IRS account, and share it with Gen Digital Inc. (LifeLock)."
               ],
               [
                 "Who",
@@ -963,7 +963,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "How it starts. LifeLock already holds your name, address, date of birth and SSN from your membership. To set this up, LifeLock shares them with Tax Guardian. After that, Tax Guardian sends LifeLock alerts about what it finds in your IRS records."
+            "text": "What flows back to LifeLock. Tax Guardian sends LifeLock alerts about what it finds in your IRS records."
           },
           {
             "type": "confirm",
@@ -1766,7 +1766,7 @@
           {
             "type": "faq",
             "q": "Who is Gen Digital Inc.?",
-            "a": "It's the company behind LifeLock. We name the company because it's the legal entity that receives the information."
+            "a": "Gen Digital Inc. owns LifeLock. We name the company because it's the legal entity that receives the information."
           },
           {
             "type": "faq",
