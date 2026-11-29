@@ -1934,7 +1934,7 @@
     signing: 'Signing…',
     toastSigned: 'Signed. IRS Tax Monitoring is turning on.',
     detailsEntry: { title: 'See every detail', sub: 'Every record, party and term, and why it\'s there' },
-    whyLink: 'Why?',
+    whyLink: 'More information',
     backToSigning: 'Back to signing'
   };
 

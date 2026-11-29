@@ -91,7 +91,7 @@
   function hideFailures() {
     ['#fail1', '#fail2'].forEach(function (s) { $(s).hidden = true; });
     var b1 = $('#sign1 .btn__label'), b2 = $('#sign2 .btn__label');
-    if (b1 && !$('#sign1').hasAttribute('data-kit-label')) b1.textContent = 'Sign Form 8821';
+    if (b1 && !$('#sign1').hasAttribute('data-kit-label')) b1.textContent = 'Sign and continue';
     if (b2 && !$('#sign2').hasAttribute('data-kit-label')) b2.textContent = 'Sign and turn on alerts';
   }
 
@@ -128,9 +128,14 @@
       if (failNext) { showFailure(1); return; }
       Kit.setBusy(Kit.product(), false, { button: '#sign1' });
       setSigned1(true);
-      Kit.go('s1-signed');
+      $('#fail2').hidden = true;
+      Kit.go('s2');   /* round 4: no intermediate "signed, continue" click */
+      setTimeout(function () {
+        var pm = Kit.product(); var top = $('#o3-stepper');
+        [pm, pm && pm.querySelector('.pm__body'), document.scrollingElement].forEach(function (n) { if (n) n.scrollTop = 0; });
+        if (top) top.scrollIntoView({ block: 'start' });
+      }, 30);
       Kit.toast('Form 8821 signed. Ref ' + REF['8821'] + '.');
-      var b = $('#go2'); if (b) b.focus({ preventScroll: true });
     }, 1400);
   });
   $('#go2').addEventListener('click', function () { $('#fail2').hidden = true; Kit.go('s2'); });
@@ -217,7 +222,7 @@
       { id: 's1-notnow', label: '1.9 "Not now" confirmation', group: S1, view: 'step1', enter: function () { Kit.dialog.open('dlg-not-now'); } },
       { id: 's1-signing', label: '1.10 Signing Form 8821', group: S1, view: 'step1', enter: function () { fill1(); signing(1); } },
       { id: 's1-failed', label: '1.11 Signing failed', group: S1, view: 'step1', enter: function () { fill1(); showFailure(1); } },
-      { id: 's1-signed', label: '1.12 Form 8821 signed (chip + ref)', group: S1, view: 'step1', enter: function () { setSigned1(true); step1Mode(true, false); Kit.scrollTo($('#done1'), 'nearest'); } },
+      { id: 's1-signed', label: '1.12 Form 8821 signed (seen only via Back from step 2)', group: S1, view: 'step1', enter: function () { setSigned1(true); step1Mode(true, false); Kit.scrollTo($('#done1'), 'nearest'); } },
       { id: 's1-details', label: '1.x Details center: Form 8821', group: S1, view: 'step1', enter: function () { Kit.openDetails('form'); } },
 
       { id: 's2', label: '2.1 Initial', group: S2, view: 'step2', enter: at2 },

@@ -1001,9 +1001,12 @@
     setTimeout(function () { Kit.detailsGoto(section, { focus: !!section && !quiet }); }, 20);
     return dl;
   };
+  /* Round 4: icon-only info button (no visible "Why?" text). The accessible name and tooltip say what it explains. */
   Kit.whyLinkHTML = function (section, label, srLabel) {
-    return '<button type="button" class="why-link" data-details="' + esc(section) + '"' + (srLabel ? ' aria-label="' + esc(srLabel) + '"' : '') + '>' +
-      Kit.icon('info', 'i--sm') + '<span>' + esc(label || (C().ui && C().ui.whyLink) || 'Why?') + '</span></button>';
+    var name = String(srLabel || label || 'More information').replace(/^Why\?\s*/, '');
+    name = name ? 'More about ' + name.charAt(0).toLowerCase() + name.slice(1) : 'More information';
+    return '<button type="button" class="why-link" data-details="' + esc(section) + '" aria-label="' + esc(name) + '" title="' + esc(name) + '">' +
+      Kit.icon('info') + '</button>';
   };
   Kit.detailsEntryHTML = function (section) {
     var e = (C().ui && C().ui.detailsEntry) || { title: 'See every detail', sub: '' };
