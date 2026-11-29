@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en" data-skin="ll2026" data-viewport="desktop">
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option 3 · Two short steps</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="shared/tokens.css">
+<link rel="stylesheet" href="shared/kit.css">
+<link rel="stylesheet" href="option-3.css">
+</head>
+<body class="kit-app">
+
+<!-- ========== Reviewer toolbar (outside the product, always on top) ========== -->
+<header class="rt" data-toolbar>
+  <div class="rt__id">
+    <span class="rt__badge">Option 3</span>
+    <span class="rt__title" data-rt-title>Two short steps</span>
+    <span class="rt__sub">Medium risk</span>
+  </div>
+  <div class="rt__controls">
+    <label class="rt__field"><span>State</span>
+      <select class="rt__select" data-rt-state aria-label="Jump to state"></select>
+    </label>
+    <button type="button" class="rt__step" data-rt-prev aria-label="Previous state">&#8249;</button>
+    <button type="button" class="rt__step" data-rt-next aria-label="Next state">&#8250;</button>
+    <div class="rt__seg" role="group" aria-label="Viewport">
+      <button type="button" data-rt-vp="desktop" aria-pressed="true">Desktop</button>
+      <button type="button" data-rt-vp="mobile" aria-pressed="false">Mobile</button>
+    </div>
+    <div class="rt__seg" role="group" aria-label="Skin">
+      <button type="button" data-rt-skin="ll2026" aria-pressed="true">LifeLock 2026</button>
+      <button type="button" data-rt-skin="demo" aria-pressed="false">Demo skin<span class="rt__hide-sm"> (Aug 2026 handoff)</span></button>
+    </div>
+    <button type="button" class="rt__btn" id="rt-fail" aria-pressed="false" title="When on, the next Sign press fails with a network error">Simulate failure</button>
+    <button type="button" class="rt__btn" data-rt-notes aria-pressed="false" aria-controls="notes">Notes</button>
+    <a class="rt__link" href="index.html">All options</a>
+  </div>
+</header>
+
+<div class="stage">
+  <div class="stage__canvas">
+    <div class="host" data-host></div>
+    <div class="device" data-device>
+      <section class="pm" data-product aria-label="IRS Tax Monitoring setup">
+        <div class="pm__brandbar" data-brandbar></div>
+        <div class="pm__cobrand" data-cobrand>
+          <span class="pm__cobrand-end" id="o3-stepcount" data-state="step1 step2"></span>
+        </div>
+
+        <div class="pm__body">
+          <div class="pm__inner">
+
+            <!-- ===================== Progress (shared by the three steps) ===================== -->
+            <div class="o3-progress" id="o3-progress" data-state="step1 step2">
+              <ol class="stepper" id="o3-stepper" aria-label="Progress">
+                <li class="stepper__item"><span class="stepper__dot"><span class="stepper__num">1</span><svg class="i i--sm stepper__check" aria-hidden="true"><use href="#i-check"></use></svg></span>IRS access<span class="sr-only stepper__sr"></span></li>
+                <li class="stepper__item"><span class="stepper__dot"><span class="stepper__num">2</span><svg class="i i--sm stepper__check" aria-hidden="true"><use href="#i-check"></use></svg></span>Share with LifeLock<span class="sr-only stepper__sr"></span></li>
+              </ol>
+            </div>
+
+            <!-- ===================== STEP 1: Authorize IRS access (Form 8821) ===================== -->
+            <div data-state="step1" id="o3-step1">
+              <div class="stack stack-lg">
+                <div class="err-summary" id="o3-sum1" data-error-summary hidden></div>
+                <div class="o3-head">
+                  <p class="eyebrow">Step 1 of 2</p>
+                  <h1 class="h1">Authorize IRS access (Form 8821)</h1>
+                  <p class="lede">Form 8821 lets Tax Guardian view your IRS records to look for signs that someone is using your identity.</p>
+                </div>
+
+                <div class="alert alert--info" id="o3-back-note" hidden>
+                  <svg class="i" aria-hidden="true"><use href="#i-info"></use></svg>
+                  <div><p class="alert__body" style="margin:0">You've already signed Form 8821. Your choices on step 2 are still there. Continue when you're ready.</p></div>
+                </div>
+
+                <!-- §0b.2: one records sentence + one records control (in the summary); the screen's one "View Form 8821 (PDF)" is in the sign bar. -->
+                <div data-render="8821-summary" data-compact data-view-button="false" data-header="false" data-records-link></div>
+
+                <div class="cc" id="cc-8821">
+                  <input class="cc__input" type="checkbox" id="c-8821">
+                  <label class="cc__label" for="c-8821">
+                    <span class="cc__box" aria-hidden="true"><svg class="i"><use href="#i-check"></use></svg></span>
+                    <span class="cc__text"><span class="cc__eyebrow">Form 8821 authorization</span><span class="cc__title">I authorize Tax Guardian, LLC to receive my IRS tax information as described on Form 8821</span></span>
+                  </label>
+                  <p class="cc__error" hidden></p>
+                </div>
+
+                <!-- Round 2 (§0c.2): signature inline at the end of the step, in page flow -->
+                <div class="o3-signblock stack stack-md">
+            <div class="alert alert--error" id="fail1" role="alert" hidden><svg class="i" aria-hidden="true"><use href="#i-alert"></use></svg><div><p class="alert__title">Form 8821 wasn't signed</p><p class="alert__body" data-msg-network></p></div></div>
+            <div class="sign-row" id="signrow1">
+              <div class="sig" data-signature>
+                <div class="sig__head">
+                  <label class="sig__label" for="sig1">Type your full legal name to sign Form 8821</label>
+                  <span class="sig__date">Date <b><time data-sig-date></time></b></span>
+                </div>
+                <div class="sig__box"><span class="sig__x" aria-hidden="true">×</span>
+                  <input class="sig__input" id="sig1" type="text" aria-describedby="sig1-hint"></div>
+                <p class="field-error" hidden></p>
+                <p class="sig__hint" id="sig1-hint">Your typed name is your electronic signature, with the same legal effect as signing on paper.</p>
+              </div>
+              <div class="sign-row__bar">
+                <button type="button" class="btn btn--secondary btn--sm" data-open="viewer"><svg class="i" aria-hidden="true"><use href="#i-file"></use></svg>View Form 8821 (PDF)</button>
+                <div class="actions actions--inline">
+                  <button type="button" class="btn btn--secondary" data-dialog-open="dlg-not-now">Not now</button>
+                  <button type="button" class="btn btn--primary" id="sign1"><span class="spinner" aria-hidden="true"></span><span class="btn__label">Sign Form 8821</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="o3-done" id="done1" hidden>
+              <div class="o3-done__info">
+                <span class="chip chip--success"><svg class="i i--sm" aria-hidden="true"><use href="#i-check"></use></svg>Form 8821 signed</span>
+                <p class="o3-done__meta">Signed by <b data-persona></b> on <span data-date></span> · Ref <b data-ref="8821"></b></p>
+              </div>
+              <div class="actions actions--inline">
+                <button type="button" class="btn btn--secondary btn--sm" data-open="viewer-signed"><svg class="i" aria-hidden="true"><use href="#i-file"></use></svg>View signed form</button>
+                <button type="button" class="btn btn--primary" id="go2">Continue to step 2<svg class="i" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+              </div>
+            </div>
+          </div>
+
+                <div data-render="details-entry" data-section="form"></div>
+              </div>
+            </div>
+
+            <!-- ===================== STEP 2: Share alerts with LifeLock ===================== -->
+            <div data-state="step2" id="o3-step2">
+              <div class="stack stack-lg">
+                <div class="o3-signed">
+                  <span class="chip chip--success"><svg class="i i--sm" aria-hidden="true"><use href="#i-check"></use></svg>Form 8821 signed</span>
+                  <span class="o3-signed__meta">Ref <b class="o3-ref" data-ref="8821"></b></span>
+                  <button type="button" class="link o3-signed__link" data-open="viewer-signed">View signed form</button>
+                </div>
+                <div class="err-summary" id="o3-sum2" data-error-summary hidden></div>
+                <div class="o3-head">
+                  <p class="eyebrow">Step 2 of 2</p>
+                  <h1 class="h1">Share alerts with LifeLock</h1>
+                  <p class="lede">A separate choice from Form 8821, so LifeLock can alert you.</p>
+                </div>
+
+                <section class="o3-terms" aria-labelledby="o3-terms-t">
+                  <h2 class="h4" id="o3-terms-t">What you're agreeing to</h2>
+                  <div data-render="key-terms"></div>
+                  <div class="callout"><svg class="i" aria-hidden="true"><use href="#i-alert"></use></svg><p id="o3-further-use"></p></div>
+                </section>
+
+                <fieldset class="o3-choices">
+                  <legend class="h4">Check both boxes to turn on alerts</legend>
+                  <div class="cc-group">
+                    <div class="cc">
+                      <input class="cc__input" type="checkbox" id="c-use">
+                      <label class="cc__label" for="c-use">
+                        <span class="cc__box" aria-hidden="true"><svg class="i"><use href="#i-check"></use></svg></span>
+                        <span class="cc__text"><span class="cc__eyebrow">Use</span><span class="cc__title">Tax Guardian, LLC may use my tax information to monitor for fraud and send alerts</span></span>
+                      </label>
+                      <p class="cc__error" hidden></p>
+                    </div>
+                    <div class="cc">
+                      <input class="cc__input" type="checkbox" id="c-share">
+                      <label class="cc__label" for="c-share">
+                        <span class="cc__box" aria-hidden="true"><svg class="i"><use href="#i-check"></use></svg></span>
+                        <span class="cc__text"><span class="cc__eyebrow">Share</span><span class="cc__title">Tax Guardian, LLC may share what it finds with Gen Digital Inc. (LifeLock) to alert me and help restore my identity</span></span>
+                      </label>
+                      <p class="cc__error" hidden></p>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <div class="o3-more">
+                  <button type="button" class="btn btn--secondary btn--sm" data-open="why-lifelock"><svg class="i" aria-hidden="true"><use href="#i-info"></use></svg>Why does LifeLock need this?</button>
+                  <button type="button" class="btn btn--secondary btn--sm" data-open="consent"><svg class="i" aria-hidden="true"><use href="#i-file"></use></svg>Read the full consent</button>
+                </div>
+
+                <!-- Round 2 (§0c.2): signature inline at the end of the step, in page flow -->
+                <div class="o3-signblock stack stack-md">
+            <div class="alert alert--error" id="fail2" role="alert" hidden><svg class="i" aria-hidden="true"><use href="#i-alert"></use></svg><div><p class="alert__title">Sharing consent wasn't signed</p><p class="alert__body"><span data-msg-network></span> Your Form 8821 is still signed.</p></div></div>
+            <div class="sign-row">
+              <div class="sig" data-signature>
+                <div class="sig__head">
+                  <label class="sig__label" for="sig2">Type your full legal name to sign this consent</label>
+                  <span class="sig__date">Date <b><time data-sig-date></time></b></span>
+                </div>
+                <div class="sig__box"><span class="sig__x" aria-hidden="true">×</span>
+                  <input class="sig__input" id="sig2" type="text" aria-describedby="sig2-hint"></div>
+                <p class="field-error" hidden></p>
+                <p class="sig__hint" id="sig2-hint">This is a separate signature from Form 8821. Your typed name is your electronic signature, with the same legal effect as signing on paper.</p>
+              </div>
+              <div class="sign-row__bar">
+                <button type="button" class="btn btn--quiet btn--sm" id="back2"><svg class="i" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Back</button>
+                <div class="actions actions--inline">
+                  <button type="button" class="btn btn--secondary" data-dialog-open="dlg-not-now">Not now</button>
+                  <button type="button" class="btn btn--primary" id="sign2"><span class="spinner" aria-hidden="true"></span><span class="btn__label">Sign and turn on alerts</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+                <p class="o3-rights"><svg class="i" aria-hidden="true"><use href="#i-landmark"></use></svg><span>Think your tax information was used or shared without your permission? Contact the Treasury Inspector General for Tax Administration (TIGTA) at <a class="link" href="tel:18003664484">1-800-366-4484</a> or <a class="link" href="mailto:complaints@tigta.treas.gov">complaints@tigta.treas.gov</a>. <button type="button" class="why-link" data-details="rights" aria-label="Why? Your rights"><svg class="i i--sm" aria-hidden="true"><use href="#i-info"></use></svg><span>Why?</span></button></span></p>
+
+                <div data-render="details-entry" data-section="gen"></div>
+              </div>
+            </div>
+
+            <!-- ===================== RECEIPT ===================== -->
+            <div data-state="receipt" id="o3-receipt"></div>
+
+            <!-- ===================== ALMOST DONE (8821 signed, left at step 2) ===================== -->
+            <div data-state="almost">
+              <div class="stack stack-lg">
+                <div class="o3-end-head">
+                  <span class="o3-end-icon o3-end-icon--half" aria-hidden="true"><svg class="i i--lg"><use href="#i-clock"></use></svg></span>
+                  <p class="eyebrow">1 of 2 signed</p>
+                  <h1 class="h1">Almost done</h1>
+                  <p class="lede">You signed Form 8821, but IRS tax alerts aren't on yet.</p>
+                </div>
+                <section class="o3-card">
+                  <h2 class="h4">What this means</h2>
+                  <ul class="ticks">
+                    <li>Nothing has been shared with Gen Digital Inc. (LifeLock).</li>
+                    <li>LifeLock can't send you IRS tax alerts until you finish step 2.</li>
+                    <li>Your LifeLock plan keeps working as it does today.</li>
+                  </ul>
+                </section>
+                <section class="o3-card">
+                  <h2 class="h4">Your signed Form 8821</h2>
+                  <p class="body">A copy of your signed Form 8821 is kept as your authorization record. You can download it now.</p>
+                  <div class="dc-confirm" data-reviewer-only><span class="dc-confirm__label">TG to decide</span><p>What happens to a signed 8821 when step 2 is never finished (file it with the IRS, hold it, or discard it), and what this screen then tells the signer. The copy above is neutral on purpose.</p></div>
+                  <ul class="downloads">
+                    <li><a class="dl" data-asset-href="8821/8821-sample-signed.pdf" download><span class="dl__icon"><svg class="i" aria-hidden="true"><use href="#i-file"></use></svg></span><span class="dl__text"><span class="dl__title">Signed Form 8821</span><span class="dl__meta">PDF · 2 pages · Ref <span data-ref="8821"></span></span></span><span class="dl__go"><svg class="i" aria-hidden="true"><use href="#i-download"></use></svg></span></a></li>
+                  </ul>
+                </section>
+                <div class="actions actions--inline">
+                  <button type="button" class="btn btn--primary" id="o3-finish">Finish step 2</button>
+                </div>
+                <p class="body muted">You can also finish later from your LifeLock dashboard.</p>
+              </div>
+            </div>
+
+            <!-- ===================== DECLINED (nothing signed) ===================== -->
+            <div data-state="declined">
+              <div class="stack stack-lg o3-end-head o3-end-head--center">
+                <span class="o3-end-icon" aria-hidden="true"><svg class="i i--lg"><use href="#i-shield"></use></svg></span>
+                <h1 class="h1">IRS Tax Monitoring is off</h1>
+                <p class="body muted">Nothing was signed, nothing was shared and no form was filed. Your LifeLock plan keeps working as it does today. You can turn this on any time from your dashboard.</p>
+                <div class="actions" style="justify-content:center"><button type="button" class="btn btn--primary" id="o3-restart">Turn on IRS Tax Monitoring</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+
+        <!-- ===================== Page-owned dialogs ===================== -->
+        <div class="dlg dlg--center" id="dlg-not-now" hidden>
+          <div class="dlg__backdrop" data-dialog-close></div>
+          <div class="dlg__panel" role="dialog" aria-modal="true" aria-labelledby="dlg-not-now-title" aria-describedby="dlg-not-now-body" tabindex="-1">
+            <div class="dlg__head">
+              <div class="dlg__titles"><h2 class="dlg__title" id="dlg-not-now-title"></h2></div>
+              <button type="button" class="icon-btn" data-dialog-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"></use></svg></button>
+            </div>
+            <div class="dlg__body" id="dlg-not-now-body">
+              <div data-nn="none">
+                <p class="body"></p>
+              </div>
+              <div data-nn="signed" hidden>
+                <p class="body">You've already signed Form 8821. If you stop here:</p>
+                <ul class="ticks">
+                  <li>Nothing will be shared with Gen Digital Inc. (LifeLock).</li>
+                  <li>LifeLock can't send you IRS tax alerts.</li>
+                  <li>Your LifeLock plan keeps working as it does today.</li>
+                </ul>
+                <p class="body">A copy of your signed Form 8821 is kept as your authorization record. You can finish this step any time from your dashboard.</p>
+                <div class="dc-confirm" data-reviewer-only><span class="dc-confirm__label">TG to decide</span><p>Whether the signed 8821 is filed, held or discarded if step 2 is never finished. UI copy stays neutral until decided.</p></div>
+              </div>
+            </div>
+            <div class="dlg__foot"><div class="actions actions--end">
+              <button type="button" class="btn btn--secondary" data-dialog-close data-autofocus id="nn-cancel">Go back</button>
+              <button type="button" class="btn btn--primary" id="confirm-decline">Not now</button>
+            </div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===================== Reviewer notes panel (off by default) ===================== -->
+  <aside class="notes" id="notes" data-notes hidden aria-labelledby="notes-title">
+    <div class="notes__head"><h2 class="notes__title" id="notes-title">Reviewer notes</h2>
+      <button type="button" class="notes__close" data-notes-close aria-label="Close notes">&times;</button></div>
+
+    <!-- State-specific notes -->
+    <div class="notes__state" data-note-state="step1">The 8821 has its own checkbox, typed name and date. The PDF opens only from "View Form 8821 (PDF)" (brief §0). The ref <code>TG-7F3K2-A</code> is sample data.</div>
+    <div class="notes__state" data-note-state="s1-signed s2-back">After signing, the step locks. The 8821 can't be re-signed from here. "Back" from step 2 lands on this state and keeps every step 2 input.</div>
+    <div class="notes__state" data-note-state="step2">Use and share are two separate affirmative boxes under a fresh typed name (never pre-filled). The key terms and the further-use warning are on the first layer. TIGTA is on the surface.</div>
+    <div class="notes__state" data-note-state="s2-notnow almost">The 8821 is signed, so this decline is <b>not</b> "nothing happened". What happens to the 8821 is <b>[TG TO DECIDE]</b>. The UI copy is deliberately neutral. Turn Notes on to see the placeholder inside the product.</div>
+    <div class="notes__state" data-note-state="s1-error s2-error">Login.gov pattern: summary at the top, inline message at each field, focus on the first problem, button stays enabled (<span class="notes__cite">gen-brand §2.7</span>).</div>
+    <div class="notes__state" data-note-state="s1-failed s2-failed">Nothing is lost on failure. On step 2 the message says plainly that the 8821 is still signed.</div>
+
+    <div class="notes__metric">
+      <div><b id="wc1">-</b><span>words, step 1</span></div>
+      <div><b id="wc2">-</b><span>words, step 2</span></div>
+    </div>
+    <div class="notes__metric">
+      <div><b>3</b><span>checkboxes (1 Form 8821 + 2 sharing)</span></div>
+      <div><b>2</b><span>typed signatures (8821, sharing consent)</span></div>
+      <div><b>2</b><span>steps</span></div>
+    </div>
+    <p>E-SIGN §7001(c) consumer disclosures omitted per TG decision: research found they are probably not triggered (see research/esign.md)</p>
+    <p class="meta">Surface word count is computed in JS from the DOM. It counts visible words before any expansion, on each step's pristine screen: the stepper and the step content, including its inline signature. It excludes the brand bar, collapsed expanders, dialogs and screen-reader-only text.</p>
+
+    <h3>Summary</h3>
+    <p>A two-step wizard in the LifeLock modal, with LifeLock-style progress at the top. Each step is its own short page with the signature and button inline at the end (no sticky footer, no scroll box; round 2). The 8821 and the Gen sharing consent are separately signed acts.<br>Step 2 splits <i>use</i> and <i>disclose</i> into two checkboxes under one typed signature.</p>
+
+    <h3>What Gen gets</h3>
+    <p>Each screen is short and has one job. The 8821 never shares a screen with LifeLock copy. The sharing step gives the honest further-use warning room without crowding the IRS step. The flow also matches LifeLock's numbered-stepper habit (<span class="notes__cite">gen-brand §4 Concept C</span>).</p>
+
+    <h3>What counsel must accept</h3>
+    <table class="risk-table">
+      <thead><tr><th>Requirement</th><th>How addressed</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td>Separate-document rule (8821)</td><td>The 8821 has its own screen, checkbox, typed name, date and ref. No Gen text is on that screen. Of the four options, this is the closest to the separate-document rule while staying short. <span class="notes__cite">legal-7216.md §5; esign.md §4(b) b-1</span></td><td><span class="risk risk--low">Low</span></td></tr>
+        <tr><td>§7216 use and disclose separation</td><td>Use and disclose are separate affirmative checkboxes, but they share one screen and one signature. Under strict §7216 they need separate documents and signatures (§301.7216-3(c)(1); Rev. Proc. 2013-14 §5.05). <b>Easy upgrade path:</b> split step 2 into 2a (use) and 2b (disclose), each with its own typed name and date. The components already exist. <span class="notes__cite">legal-7216.md Risk table "2 checkboxes"; §5</span></td><td><span class="risk risk--med">Med (High if §7216 applies)</span></td></tr>
+        <tr><td>Mandatory Rev. Proc. statements</td><td>Omitted: §5.04(1)(a), (c) and (d) do not appear verbatim (brief §3.3). The further-use warning and TIGTA contact are kept on the surface as plain copy. <span class="notes__cite">legal-7216.md Risk table "Dropping the verbatim Rev. Proc. statements"</span></td><td><span class="risk risk--high">High if §7216 applies</span></td></tr>
+        <tr><td>§6103(c) express permission for Gen</td><td>A distinct "Share" checkbox names Gen Digital Inc. and the purpose. <span class="notes__cite">legal-7216.md §4(b); brief §9</span></td><td><span class="risk risk--low">Low</span></td></tr>
+        <tr><td>FTC first-layer key terms</td><td>Recipient, the data flow (identifiers from LifeLock; alerts back, which can include IRS record details), purpose, the end date (November 28, 2029, or earlier if revoked in the LifeLock app or the subscription is cancelled) and revocation are all visible, plus the further-use warning. Expanders hold only the record list and the verbatim text. <span class="notes__cite">esign.md §4 "Layered disclosures"</span></td><td><span class="risk risk--low">Low</span></td></tr>
+        <tr><td>8821 on request</td><td>One factual line: research rates it Medium when the summary is complete and the link is conspicuous. <span class="notes__cite">esign.md §4 "8821 PDF available on request"</span></td><td><span class="risk risk--med">Settled (§0)</span></td></tr>
+        <tr><td>Abandonment after step 1</td><td>A signed 8821 with no sharing consent is possible. The "Almost done" and "Not now" copy is neutral. The policy is <b>[TG TO DECIDE]</b>. <span class="notes__cite">gen-brand §4 Concept C "Risk"</span></td><td><span class="risk risk--med">Med</span></td></tr>
+        <tr><td>"Why" copy and weak records</td><td>The record rationale is B2 DRAFT copy. Records rated Weak (Sec. 4980H, SSA earnings, 5498/1099-SA/5498-SA) are still listed, because scope is unchanged. <span class="notes__cite">irs-8821-and-forms.md B2</span></td><td><span class="risk risk--med">Med</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3>Open questions</h3>
+    <ol>
+      <li><b>[TG TO DECIDE]</b> What happens to a signed 8821 if step 2 is never finished: file it, hold it, or discard it? How long is it held? Does the user get an email?</li>
+      <li>Can one typed name sign both use and disclose (the current design)? Or should step 2 be split into 2a and 2b? <span class="notes__cite">esign.md §4(c) "UNVERIFIED"</span></li>
+      <li>Should "Use only" (box (a) without (b)) be a valid outcome, or is it treated as declining? Today both boxes are required to turn on alerts.</li>
+      <li>The document refs (<code>TG-7F3K2-A</code> / <code>-B</code>) and the 8821 signing time are sample data. What reference format does the audit package use?</li>
+      <li>The Gen unknowns are kept out of the copy: advertising or sale, retention after revocation, and which service providers are involved (<code>CONTENT.whyLifeLock.unknowns</code>).</li>
+      <li><b>Line 5 (open, Tax Guardian to decide).</b> Leaving Line 5 unchecked is the IRS default: filing revokes every earlier 8821 on file, including one held by the member's accountant. Keeping them means checking Line 5 and attaching a copy of each; Tax Guardian doesn't hold those copies, so an optional "Keep an existing authorization?" upload would be needed. Line 4 is not viable (not recorded on the CAF; mail or fax only; no online e-signature). The surface keeps one factual line.</li>
+      <li><b>Full consent data list.</b> The verbatim full consent still lists name, address and SSN as shared with Gen Digital Inc., while the surface now describes the flow (LifeLock sends identifiers; Tax Guardian sends back alerts, which can include IRS record details). Whether to change the approved list is counsel's call.</li>
+    </ol>
+  </aside>
+</div>
+
+<script src="shared/content.js"></script>
+<script src="shared/kit.js"></script>
+<script src="option-3.js"></script>
+</body>
+</html>

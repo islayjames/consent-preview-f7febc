@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en" data-skin="ll2026" data-viewport="desktop">
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consent Kit · Style Guide</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kit.css">
+<style>
+  /* Style-guide-only helpers (not part of the kit). Tokens only. */
+  .kd-sec + .kd-sec { margin-top: 40px; }
+  .kd-h { margin: 0 0 4px; font-family: var(--font-display); font-weight: var(--fw-display); font-size: var(--fs-h5); line-height: var(--lh-h5); color: var(--c-heading); letter-spacing: var(--tracking-display); }
+  .kd-cap { margin: 0 0 16px; color: var(--c-ink-2); }
+  .kd-label { display: block; margin: 20px 0 8px; font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--c-ink-2); }
+  .kd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .kd-sw { border: 1px solid var(--c-line); border-radius: var(--radius-card); overflow: hidden; background: var(--c-surface); }
+  .kd-sw i { display: block; height: 52px; border-bottom: 1px solid var(--c-line); }
+  .kd-sw span { display: block; padding: 8px 10px; font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--c-ink); word-break: break-all; }
+  .kd-type > * + * { margin-top: 12px; }
+  .kd-type small { display: block; font-family: var(--font-mono); font-size: 12px; color: var(--c-ink-2); letter-spacing: 0; }
+  .kd-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .kd-space { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+  .kd-space div { background: var(--c-tint-2); }
+  .kd-space span { display: block; font-family: var(--font-mono); font-size: 12px; color: var(--c-ink-2); margin-top: 4px; }
+</style>
+</head>
+<body class="kit-app">
+
+<!-- ===================== Reviewer toolbar (outside the product) ===================== -->
+<header class="rt" data-toolbar>
+  <div class="rt__id">
+    <span class="rt__badge">Kit</span>
+    <span class="rt__title" data-rt-title>Shared design kit</span>
+    <span class="rt__sub">Living style guide</span>
+  </div>
+  <div class="rt__controls">
+    <label class="rt__field"><span>State</span>
+      <select class="rt__select" data-rt-state aria-label="Jump to state"></select>
+    </label>
+    <button type="button" class="rt__step" data-rt-prev aria-label="Previous state">&#8249;</button>
+    <button type="button" class="rt__step" data-rt-next aria-label="Next state">&#8250;</button>
+    <div class="rt__seg" role="group" aria-label="Viewport">
+      <button type="button" data-rt-vp="desktop" aria-pressed="true">Desktop</button>
+      <button type="button" data-rt-vp="mobile" aria-pressed="false">Mobile</button>
+    </div>
+    <div class="rt__seg" role="group" aria-label="Skin">
+      <button type="button" data-rt-skin="ll2026" aria-pressed="true">LifeLock 2026</button>
+      <button type="button" data-rt-skin="demo" aria-pressed="false">Demo skin<span class="rt__hide-sm"> (Aug 2026 handoff)</span></button>
+    </div>
+    <button type="button" class="rt__btn" data-rt-notes aria-pressed="false" aria-controls="notes">Notes</button>
+    <a class="rt__link" href="README.md">README</a>
+  </div>
+</header>
+
+<div class="stage">
+  <div class="stage__canvas">
+    <div class="host" data-host></div>
+
+    <div class="device" data-device>
+      <section class="pm" data-product aria-label="IRS Tax Monitoring setup">
+        <div class="pm__brandbar" data-brandbar></div>
+        <div class="pm__cobrand" data-cobrand></div>
+
+        <div class="pm__body">
+          <div class="pm__inner">
+
+            <!-- ============ TOKENS ============ -->
+            <div data-state="tokens">
+              <section class="kd-sec">
+                <p class="eyebrow">Foundations</p>
+                <h2 class="kd-h">Colour tokens</h2>
+                <p class="kd-cap">Live values for the current skin. Switch skins in the toolbar.</p>
+                <div class="kd-grid" id="kd-swatches"></div>
+              </section>
+              <section class="kd-sec">
+                <h2 class="kd-h">Type scale</h2>
+                <p class="kd-cap">Consent copy never drops below 16px body.</p>
+                <div class="kd-type">
+                  <p class="h1">Turn on IRS Tax Monitoring<small>.h1 · fs-h3 28/36 (24/32 mobile)</small></p>
+                  <p class="h2">Records we'll check<small>.h2 · fs-h4 24/32</small></p>
+                  <p class="h3">Two permissions, one signature<small>.h3 · fs-h5 20/28</small></p>
+                  <p class="h4">Who can view your records<small>.h4 · fs-lg 18/26</small></p>
+                  <p class="lede" style="margin:12px 0 0">Lede: Tax Guardian checks your IRS records for signs of identity theft.<small>.lede · 18/26</small></p>
+                  <p class="body">Body: Tax Guardian, LLC can view your IRS transcripts for 2025 – 2029. Read-only.<small>.body · 16/24, tracking 0.32px (LL)</small></p>
+                  <p class="meta">Meta: Reference TG-7F3K2 · never used for consent copy<small>.meta · 14/22</small></p>
+                </div>
+              </section>
+              <section class="kd-sec">
+                <h2 class="kd-h">Spacing, radius, elevation</h2>
+                <div class="kd-space" id="kd-space"></div>
+                <span class="kd-label">Radius: card · control · modal · pill</span>
+                <div class="kd-row">
+                  <div style="width:96px;height:56px;border:1px solid var(--c-line);border-radius:var(--radius-card);background:var(--c-surface-2)"></div>
+                  <div style="width:96px;height:56px;border:1px solid var(--c-line);border-radius:var(--radius-control);background:var(--c-surface-2)"></div>
+                  <div style="width:96px;height:56px;border:1px solid var(--c-line);border-radius:var(--radius-modal);background:var(--c-surface-2)"></div>
+                  <div style="width:96px;height:56px;border:1px solid var(--c-line);border-radius:var(--radius-pill);background:var(--c-surface-2)"></div>
+                </div>
+                <span class="kd-label">Shadows: resting · floating · dialog</span>
+                <div class="kd-row">
+                  <div style="width:120px;height:64px;border-radius:var(--radius-card);background:var(--c-surface);box-shadow:var(--shadow-resting)"></div>
+                  <div style="width:120px;height:64px;border-radius:var(--radius-card);background:var(--c-surface);box-shadow:var(--shadow-floating)"></div>
+                  <div style="width:120px;height:64px;border-radius:var(--radius-card);background:var(--c-surface);box-shadow:var(--shadow-dialog)"></div>
+                </div>
+              </section>
+            </div>
+
+            <!-- ============ CONTROLS ============ -->
+            <div data-state="controls">
+              <section class="kd-sec">
+                <p class="eyebrow">Components</p>
+                <h2 class="kd-h">Buttons</h2>
+                <p class="kd-cap">Pills, 2px border (1.5px demo), 52px tall (44px small). Buttons say what happens.</p>
+                <span class="kd-label">Primary · secondary · quiet</span>
+                <div class="actions actions--inline">
+                  <button type="button" class="btn btn--primary">Sign and turn on alerts</button>
+                  <button type="button" class="btn btn--secondary">Not now</button>
+                  <button type="button" class="btn btn--quiet">Read the full consent</button>
+                </div>
+                <span class="kd-label">Focus (forced for the guide) · loading · disabled</span>
+                <div class="actions actions--inline">
+                  <button type="button" class="btn btn--primary is-focus">Focused</button>
+                  <button type="button" class="btn btn--primary" aria-busy="true" aria-disabled="true"><span class="spinner" aria-hidden="true"></span><span class="btn__label">Signing…</span></button>
+                  <button type="button" class="btn btn--secondary" disabled>Disabled</button>
+                  <button type="button" class="btn btn--primary" disabled>Disabled</button>
+                </div>
+                <span class="kd-label">Small · with icon · block</span>
+                <div class="actions actions--inline">
+                  <button type="button" class="btn btn--secondary btn--sm" data-open="viewer"><svg class="i" aria-hidden="true"><use href="#i-file"></use></svg>View Form 8821 (PDF)</button>
+                  <a class="btn btn--quiet btn--sm" data-asset-href="8821/8821-sample-signed.pdf" download><svg class="i" aria-hidden="true"><use href="#i-download"></use></svg>Download PDF</a>
+                </div>
+                <div style="margin-top:12px"><button type="button" class="btn btn--primary btn--block">Continue</button></div>
+              </section>
+              <section class="kd-sec">
+                <h2 class="kd-h">Links, chips, pills, spinner</h2>
+                <p class="body">Inline link: <a class="link" href="#" onclick="return false">Records we'll check, and why</a>. Button-link: <button type="button" class="link" data-open="esign">Electronic records terms</button>.</p>
+                <div class="kd-row" style="margin-top:16px">
+                  <span class="chip">1040</span><span class="chip">1099-INT</span><span class="chip chip--transcript">Account transcript</span>
+                  <span class="chip chip--success"><svg class="i i--sm" aria-hidden="true"><use href="#i-check"></use></svg>On</span><span class="chip chip--new">Draft</span>
+                  <span class="pill-secure"><svg class="i i--sm" aria-hidden="true"><use href="#i-lock"></use></svg>Secured session</span>
+                  <span class="pill-verified"><svg class="i i--sm" aria-hidden="true"><use href="#i-shield-check"></use></svg>Identity verified</span>
+                  <span class="spinner" role="status" aria-label="Loading"></span>
+                  <span class="spinner spinner--lg" role="status" aria-label="Loading"></span>
+                </div>
+              </section>
+              <section class="kd-sec">
+                <h2 class="kd-h">Stepper</h2>
+                <ol class="stepper" id="kd-stepper" aria-label="Progress">
+                  <li class="stepper__item"><span class="stepper__dot"><span class="stepper__num">1</span><svg class="i i--sm stepper__check" aria-hidden="true"><use href="#i-check"></use></svg></span>Electronic records<span class="sr-only stepper__sr"></span></li>
+                  <li class="stepper__item"><span class="stepper__dot"><span class="stepper__num">2</span><svg class="i i--sm stepper__check" aria-hidden="true"><use href="#i-check"></use></svg></span>IRS access<span class="sr-only stepper__sr"></span></li>
+                  <li class="stepper__item"><span class="stepper__dot"><span class="stepper__num">3</span><svg class="i i--sm stepper__check" aria-hidden="true"><use href="#i-check"></use></svg></span>Share with LifeLock<span class="sr-only stepper__sr"></span></li>
+                </ol>
+              </section>
+            </div>
+
+            <!-- ============ CONSENT COMPONENTS ============ -->
+            <div data-state="consent">
+              <section class="kd-sec">
+                <p class="eyebrow">Components</p>
+                <h2 class="kd-h">Consent checkbox card</h2>
+                <p class="kd-cap">Never pre-checked. Key terms sit in a visible <code>.cc__terms</code> block; expanders hold supporting detail only.</p>
+                <span class="kd-label">Unchecked, with visible key terms</span>
+                <div class="cc">
+                  <input class="cc__input" type="checkbox" id="kd-c1">
+                  <label class="cc__label" for="kd-c1">
+                    <span class="cc__box" aria-hidden="true"><svg class="i"><use href="#i-check"></use></svg></span>
+                    <span class="cc__text"><span class="cc__eyebrow">Permission 2</span><span class="cc__title">Let Tax Guardian share what it finds with Gen Digital Inc. (LifeLock)</span></span>
+                  </label>
+                  <p class="cc__error" hidden></p>
+                  <div class="cc__terms" data-render="key-terms"></div>
+                  <div class="cc__more">
+                    <div class="exp exp--bare" data-expander>
+                      <button type="button" class="exp__btn" aria-expanded="false"><span class="exp__label">Full legal text: consent to use and disclose</span><svg class="i exp__chev" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+                      <div class="exp__panel"><div data-render="full-consent"></div></div>
+                    </div>
+                  </div>
+                </div>
+                <span class="kd-label">Checked</span>
+                <div class="cc">
+                  <input class="cc__input" type="checkbox" id="kd-c2" checked data-keep>
+                  <label class="cc__label" for="kd-c2">
+                    <span class="cc__box" aria-hidden="true"><svg class="i"><use href="#i-check"></use></svg></span>
+                    <span class="cc__text"><span class="cc__title">I authorize Tax Guardian, LLC to view my IRS records using Form 8821</span><span class="cc__desc">Read-only, 2025–2029.</span></span>
+                  </label>
+                </div>
+                <span class="kd-label">Error (shown after pressing Sign)</span>
+                <div class="cc">
+                  <input class="cc__input" type="checkbox" id="kd-c3">
+                  <label class="cc__label" for="kd-c3">
+                    <span class="cc__box" aria-hidden="true"><svg class="i"><use href="#i-check"></use></svg></span>
+                    <span class="cc__text"><span class="cc__title">I consent to Tax Guardian, LLC using my tax return information</span><span class="cc__desc">For the purposes described above.</span></span>
+                  </label>
+                  <p class="cc__error" hidden></p>
+
+                </div>
+                <span class="kd-label">Focus (forced for the guide)</span>
+                <div class="cc is-focus">
+                  <input class="cc__input" type="checkbox" id="kd-c4">
+                  <label class="cc__label" for="kd-c4">
+                    <span class="cc__box" aria-hidden="true"><svg class="i"><use href="#i-check"></use></svg></span>
+                    <span class="cc__text"><span class="cc__title">I consent to Tax Guardian, LLC disclosing my tax return information to Gen Digital Inc.</span></span>
+                  </label>
+                </div>
+              </section>
+
+              <section class="kd-sec">
+                <h2 class="kd-h">Facts table</h2>
+                <p class="kd-cap">GLBA "Facts" format. Cream surface, labels in caps.</p>
+                <dl class="facts">
+                  <div class="facts__row"><dt>What</dt><dd>Your IRS transcripts, 2025–2029. <button type="button" class="link" data-open="records">Records we'll check, and why</button></dd></div>
+                  <div class="facts__row"><dt>Who</dt><dd>Tax Guardian, LLC gets them, and shares them with Gen Digital Inc. (LifeLock).</dd></div>
+                  <div class="facts__row"><dt>Why</dt><dd>To look for signs of identity theft and tax fraud, and to alert you.</dd></div>
+                  <div class="facts__row"><dt>Limits</dt><dd>Read-only. Tax Guardian can't file or change anything with the IRS.</dd></div>
+                  <div class="facts__row"><dt>Ends</dt><dd>After 3 years, or sooner if you revoke it.</dd></div>
+                </dl>
+              </section>
+
+              <section class="kd-sec">
+                <h2 class="kd-h">Form 8821 summary</h2>
+                <p class="kd-cap">Stands in for the form during signing (brief §0). The PDF opens only from the button.</p>
+                <div data-render="8821-summary"></div>
+              </section>
+
+              <section class="kd-sec">
+                <h2 class="kd-h">Expanders</h2>
+                <div class="exp" data-expander>
+                  <button type="button" class="exp__btn" aria-expanded="false"><span class="exp__label">What records are included</span><span class="exp__meta">10 types</span><svg class="i exp__chev" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+                  <div class="exp__panel"><div data-render="record-types"></div></div>
+                </div>
+                <div class="exp" data-expander>
+                  <button type="button" class="exp__btn" aria-expanded="false"><span class="exp__label">Electronic records terms</span><svg class="i exp__chev" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+                  <div class="exp__panel"><div data-render="esign-terms"></div></div>
+                </div>
+                <span class="kd-label">Card variant</span>
+                <div class="exp exp--card" data-expander>
+                  <button type="button" class="exp__btn" aria-expanded="false"><span class="exp__label">Why does LifeLock need this?</span><svg class="i exp__chev" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+                  <div class="exp__panel"><div data-render="why-lifelock"></div></div>
+                </div>
+              </section>
+            </div>
+
+            <!-- ============ SIGNATURE + FEEDBACK ============ -->
+            <div data-state="feedback">
+              <section class="kd-sec">
+                <p class="eyebrow">Components</p>
+                <h2 class="kd-h">Typed signature</h2>
+                <p class="kd-cap">Never pre-filled. Date shown beside it. Valid = 2 or more words.</p>
+                <div class="sig" data-signature>
+                  <div class="sig__head"><label class="sig__label" for="kd-sig1">Type your full legal name to sign</label><span class="sig__date">Date <b><time data-sig-date></time></b></span></div>
+                  <div class="sig__box"><span class="sig__x" aria-hidden="true">×</span><input class="sig__input" id="kd-sig1" type="text" aria-describedby="kd-sig1-hint"></div>
+                  <p class="field-error" hidden></p>
+                  <p class="sig__hint" id="kd-sig1-hint">Your typed name is your electronic signature, with the same legal effect as signing on paper.</p>
+                </div>
+                <span class="kd-label">Error</span>
+                <div class="sig" data-signature>
+                  <div class="sig__head"><label class="sig__label" for="kd-sig2">Type your full legal name to sign</label><span class="sig__date">Date <b><time data-sig-date></time></b></span></div>
+                  <div class="sig__box"><span class="sig__x" aria-hidden="true">×</span><input class="sig__input" id="kd-sig2" type="text"></div>
+                  <p class="field-error" hidden></p>
+                </div>
+              </section>
+              <section class="kd-sec">
+                <h2 class="kd-h">Error summary, alerts, callouts</h2>
+                <div class="err-summary" id="kd-summary" data-error-summary hidden></div>
+                <div class="stack" style="margin-top:16px">
+                  <div class="alert alert--error" role="alert"><svg class="i" aria-hidden="true"><use href="#i-alert"></use></svg><div><p class="alert__title">Signing didn't finish</p><p class="alert__body">We couldn't reach Tax Guardian to finish signing. Nothing was lost. Check your connection and try again.</p><div class="actions actions--inline"><button type="button" class="btn btn--primary btn--sm"><svg class="i" aria-hidden="true"><use href="#i-refresh"></use></svg>Try again</button></div></div></div>
+                  <div class="alert alert--success"><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg><div><p class="alert__title">Identity verified</p><p class="alert__body">You verified your identity earlier in this session.</p></div></div>
+                  <div class="alert alert--info"><svg class="i" aria-hidden="true"><use href="#i-info"></use></svg><div><p class="alert__body" style="margin:0">IRS processing time varies.</p></div></div>
+                  <div class="callout"><svg class="i" aria-hidden="true"><use href="#i-info"></use></svg><p>Once your tax information is shared, federal law may not protect it from further use or distribution.</p></div>
+                  <div class="callout callout--tint"><svg class="i" aria-hidden="true"><use href="#i-lock"></use></svg><p>Read-only. Tax Guardian can't file or change anything with the IRS.</p></div>
+                </div>
+                <div class="actions actions--inline" style="margin-top:16px">
+                  <button type="button" class="btn btn--secondary btn--sm" id="kd-toast-ok">Show success toast</button>
+                  <button type="button" class="btn btn--secondary btn--sm" id="kd-toast-err">Show error toast</button>
+                </div>
+              </section>
+            </div>
+
+            <!-- ============ DOCUMENTS ============ -->
+            <div data-state="documents">
+              <section class="kd-sec">
+                <p class="eyebrow">Components</p>
+                <h2 class="kd-h">Document card (Option 4 pattern)</h2>
+                <article class="doc-card">
+                  <div class="doc-card__head"><span class="doc-card__letter" aria-hidden="true">B</span><div><h3 class="doc-card__title">Consent to use your tax information</h3><p class="doc-card__sub">Required federal notice, then the use it covers</p></div></div>
+                  <div class="doc-card__body prose" id="kd-revproc"></div>
+                  <div class="cc">
+                    <input class="cc__input" type="checkbox" id="kd-c5">
+                    <label class="cc__label" for="kd-c5"><span class="cc__box" aria-hidden="true"><svg class="i"><use href="#i-check"></use></svg></span><span class="cc__text"><span class="cc__title">I consent to this use</span></span></label>
+                  <p class="cc__error" hidden></p>
+
+                  </div>
+                </article>
+              </section>
+              <section class="kd-sec">
+                <h2 class="kd-h">Receipt card</h2>
+                <div data-kd-receipt></div>
+              </section>
+            </div>
+
+            <!-- ============ RECORDS + LEGAL INLINE ============ -->
+            <div data-state="records-inline">
+              <p class="eyebrow">Components</p>
+              <h2 class="kd-h">Records list (inline render)</h2>
+              <p class="kd-cap">Kit.renderRecords(container). Grouped by transcript type.</p>
+              <div data-render="records"></div>
+            </div>
+            <div data-state="legal-inline">
+              <p class="eyebrow">Components</p>
+              <h2 class="kd-h" style="margin-bottom:16px">Full consent (verbatim) and E-SIGN terms</h2>
+              <div data-render="full-consent"></div>
+              <hr class="divider">
+              <h3 class="h3" style="margin-bottom:12px">Electronic records terms</h3>
+              <div data-render="esign-terms"></div>
+            </div>
+
+            <!-- ============ SAMPLE SCREEN (kit demo only, not an option) ============ -->
+            <div data-state="sample">
+              <div class="stack stack-lg" id="sample-surface">
+                <div class="err-summary" data-error-summary hidden></div>
+                <div>
+                  <span class="pill-verified"><svg class="i i--sm" aria-hidden="true"><use href="#i-shield-check"></use></svg>Identity verified</span>
+                  <h1 class="h1" style="margin-top:12px">Turn on IRS tax-fraud alerts</h1>
+                  <p class="lede">Tax Guardian checks your IRS records for signs that someone is using your identity, and shares what it finds with LifeLock so you get alerts.</p>
+                </div>
+                <div data-render="8821-summary" data-compact data-view-button="false"></div>   <!-- the sign bar below owns this screen's only View Form 8821 button -->
+                <div class="cc">
+                  <input class="cc__input" type="checkbox" id="s-c1">
+                  <label class="cc__label" for="s-c1">
+                    <span class="cc__box" aria-hidden="true"><svg class="i"><use href="#i-check"></use></svg></span>
+                    <span class="cc__text"><span class="cc__title">I authorize Tax Guardian, LLC to get my IRS records using Form 8821, and to use them and share them with Gen Digital Inc. (LifeLock) as described below.</span></span>
+                  </label>
+                  <p class="cc__error" hidden></p>
+                  <div class="cc__terms" data-render="key-terms"></div>
+                  <div class="cc__more">
+                    <div class="exp exp--bare" data-expander>
+                      <button type="button" class="exp__btn" aria-expanded="false"><span class="exp__label">Records we'll check, and why</span><span class="exp__meta">10 types</span><svg class="i exp__chev" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+                      <div class="exp__panel"><div data-render="record-types"></div><p style="margin:8px 0 0"><button type="button" class="link" data-open="records">See why we check each one</button></p></div>
+                    </div>
+                    <div class="exp exp--bare" data-expander>
+                      <button type="button" class="exp__btn" aria-expanded="false"><span class="exp__label">Why does LifeLock need this?</span><svg class="i exp__chev" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+                      <div class="exp__panel"><div data-render="why-lifelock"></div></div>
+                    </div>
+                    <p style="margin:8px 0 0"><button type="button" class="link" data-open="consent">Read the full consent</button></p>
+                  </div>
+                </div>
+                <div data-render="details-entry">
+                </div>
+              </div>
+            </div>
+
+            <!-- Declined -->
+            <div data-state="declined">
+              <div class="stack stack-lg" style="text-align:center;padding-top:32px">
+                <div style="margin:0 auto;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--c-surface-2);color:var(--c-ink-2)"><svg class="i i--lg" aria-hidden="true"><use href="#i-shield"></use></svg></div>
+                <h1 class="h1">IRS Tax Monitoring is off</h1>
+                <p class="body muted">Nothing was shared and no form was filed. Your LifeLock plan keeps working as it does today. You can turn this on any time from your dashboard.</p>
+                <div class="actions" style="justify-content:center"><button type="button" class="btn btn--primary" data-goto="sample">Back to dashboard</button></div>
+              </div>
+            </div>
+
+            <!-- Receipt -->
+            <div data-state="receipt"><div data-kd-receipt></div></div>
+          </div>
+        </div>
+
+        <!-- Sticky footer: signature + actions (sample screen only) -->
+        <div class="pm__footer" data-state="sample">
+          <div class="pm__footer-inner stack stack-md">
+            <div class="alert alert--error" id="s-failed" role="alert" hidden><svg class="i" aria-hidden="true"><use href="#i-alert"></use></svg><div><p class="alert__title">Signing didn't finish</p><p class="alert__body">We couldn't reach Tax Guardian to finish signing. Nothing was lost: your choices and typed name are still here. Check your connection and try again.</p></div></div>
+            <div class="sign-row">
+              <div class="sig" data-signature>
+                <div class="sig__head"><label class="sig__label" for="s-sig">Type your full legal name to sign</label><span class="sig__date">Date <b><time data-sig-date></time></b></span></div>
+                <div class="sig__box"><span class="sig__x" aria-hidden="true">×</span><input class="sig__input" id="s-sig" type="text" aria-describedby="s-sig-hint"></div>
+                <p class="field-error" hidden></p>
+                <p class="sig__hint" id="s-sig-hint">Your typed name is your electronic signature, with the same legal effect as signing on paper.</p>
+              </div>
+              <div class="sign-row__bar">
+                <button type="button" class="btn btn--secondary btn--sm" data-open="viewer"><svg class="i" aria-hidden="true"><use href="#i-file"></use></svg>View Form 8821 (PDF)</button>
+                <div class="actions actions--inline">
+                  <button type="button" class="btn btn--secondary" data-dialog-open="dlg-not-now">Not now</button>
+                  <button type="button" class="btn btn--primary" id="s-sign"><span class="spinner" aria-hidden="true"></span><span class="btn__label">Sign and turn on</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ Page-owned dialogs ============ -->
+        <div class="dlg dlg--center" id="dlg-not-now" hidden>
+          <div class="dlg__backdrop" data-dialog-close></div>
+          <div class="dlg__panel" role="dialog" aria-modal="true" aria-labelledby="dlg-not-now-title" aria-describedby="dlg-not-now-body" tabindex="-1">
+            <div class="dlg__head"><div class="dlg__titles"><h2 class="dlg__title" id="dlg-not-now-title">Turn on IRS Tax Monitoring later?</h2></div>
+              <button type="button" class="icon-btn" data-dialog-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+            <div class="dlg__body"><p class="body" id="dlg-not-now-body">Nothing will be shared and no form will be filed. Your LifeLock plan keeps working as it does today. You can turn on IRS Tax Monitoring any time from your dashboard.</p></div>
+            <div class="dlg__foot"><div class="actions actions--end">
+              <button type="button" class="btn btn--secondary" data-dialog-close data-autofocus>Go back</button>
+              <button type="button" class="btn btn--primary" id="s-confirm-decline">Not now</button>
+            </div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===================== Reviewer notes panel ===================== -->
+  <aside class="notes" id="notes" data-notes hidden aria-labelledby="notes-title">
+    <div class="notes__head"><h2 class="notes__title" id="notes-title">Reviewer notes</h2>
+      <button type="button" class="notes__close" data-notes-close aria-label="Close notes">&times;</button></div>
+    <div class="notes__state" data-note-state="sample sample-progress sample-error sample-expanded sample-signing sample-failed">
+      <b>Sample screen.</b> A kit demo, not one of the four options. Visible words on the first layer:
+      <b data-wordcount="#sample-surface"></b>.
+    </div>
+    <div class="notes__state" data-note-state="dlg-stacked">Stacking: the viewer opens above the records dialog. Esc closes only the top dialog.</div>
+    <h3>What this page proves</h3>
+    <ul>
+      <li>Every component in both skins and both viewports (use the toolbar).</li>
+      <li>Every dialog closes by its button, Esc and backdrop click. Nothing opens on load.</li>
+      <li>Deep links: <code>#state=dlg-viewer&amp;vp=mobile&amp;skin=demo</code>.</li>
+    </ul>
+    <h3>Decisions</h3>
+    <table class="risk-table">
+      <thead><tr><th>Item</th><th>Decision</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td>Error colour</td><td>LifeLock has no red; <code>#E07100</code> is 3.2:1. Text uses <code>#A63A00</code> (6.6:1). See tokens.css header.</td><td><span class="risk risk--low">Low</span></td></tr>
+        <tr><td>Form 8821</td><td>Summary card only; PDF on request (brief §0).</td><td><span class="risk risk--med">Settled</span></td></tr>
+        <tr><td>Key terms</td><td>Always visible in <code>.cc__terms</code> (brief §9, FTC Avast order).</td><td><span class="risk risk--low">Low</span></td></tr>
+      </tbody>
+    </table>
+    <h3>Open questions</h3>
+    <ol><li>Confirm LifeLock 2026 tokens with Gen brand (read from production CSS).</li><li>Confirm the error colour with Gen brand.</li></ol>
+  </aside>
+</div>
+
+<script src="content.js"></script>
+<script src="kit.js"></script>
+<script>
+(function () {
+  var C = window.CONTENT;
+
+  /* Style-guide fillers ---------------------------------------------------- */
+  var sw = ['--c-primary','--c-primary-hover','--c-primary-ink','--c-chrome','--c-surface','--c-surface-2','--c-accent-surface','--c-tint','--c-ink','--c-ink-2','--c-ink-3','--c-heading','--c-link','--c-line','--c-line-strong','--c-success','--c-success-surface','--c-error','--c-error-surface','--c-focus','--c-check-bg','--c-signature-ink'];
+  document.getElementById('kd-swatches').innerHTML = sw.map(function (v) { return '<div class="kd-sw"><i style="background:var(' + v + ')"></i><span>' + v + '</span></div>'; }).join('');
+  document.getElementById('kd-space').innerHTML = ['--sp-1','--sp-2','--sp-3','--sp-4','--sp-6','--sp-8','--sp-12','--sp-16'].map(function (v) { return '<div style="width:var(' + v + ');height:var(' + v + ')"></div><span>' + v.replace('--sp-','') + '</span>'; }).map(function (h) { return '<div style="background:none">' + h + '</div>'; }).join('');
+  var rp = C.revProc;
+  document.getElementById('kd-revproc').innerHTML = rp.use.paragraphs.concat(rp.tigta.paragraphs).map(function (p) { return '<p>' + Kit.esc(p) + '</p>'; }).join('');
+
+  var f = C.facts;
+  var receipt =
+    '<article class="receipt">' +
+      '<div class="receipt__head"><span class="receipt__badge">' + Kit.icon('check') + '</span><div><h2 class="receipt__title">IRS Tax Monitoring is turning on</h2><p class="receipt__sub">You signed on ' + f.date + '. A copy is saved to your LifeLock account.</p></div></div>' +
+      '<div class="receipt__section"><dl class="kv"><dt>Reference</dt><dd>' + f.sessionRef + '</dd><dt>Signed</dt><dd>' + f.signedTimestamp + '</dd><dt>Signed by</dt><dd>' + f.persona.name + '</dd></dl></div>' +
+      '<div class="receipt__section"><h3>Your copies</h3><ul class="downloads">' +
+        '<li><a class="dl" data-asset-href="' + f.form8821.signed.pdf + '" download><span class="dl__icon">' + Kit.icon('file') + '</span><span class="dl__text"><span class="dl__title">Signed Form 8821</span><span class="dl__meta">PDF · 2 pages</span></span><span class="dl__go">' + Kit.icon('download') + '</span></a></li>' +
+        '<li><button type="button" class="dl" data-open="print-consent"><span class="dl__icon">' + Kit.icon('print') + '</span><span class="dl__text"><span class="dl__title">Your consent</span><span class="dl__meta">Print or save as PDF</span></span><span class="dl__go">' + Kit.icon('chevron-right') + '</span></button></li>' +
+      '</ul></div>' +
+      '<div class="receipt__section"><h3>What happens next</h3><ul class="ticks"><li>Tax Guardian sends your Form 8821 to the IRS for processing.</li><li>Once it\'s processed, Tax Guardian starts checking your records, and LifeLock alerts you if something needs your attention.</li></ul></div>' +
+      '<div class="receipt__section"><h3>Change your mind</h3><p style="margin:0">You can revoke at any time in writing: email <a class="link" href="mailto:' + f.revocation.email + '">' + f.revocation.email + '</a> or write to ' + f.revocation.mail + '.</p></div>' +
+    '</article>';
+  Kit.$$('[data-kd-receipt]').forEach(function (n) { n.innerHTML = receipt; Kit.resolveAssets(n); });
+
+  /* Sample flow wiring ------------------------------------------------------- */
+  function sign() {
+    var ok = Kit.form.validate({ checks: [{ input: '#s-c1' }], signature: '#s-sig' });
+    if (!ok) return;
+    document.getElementById('s-failed').hidden = true;
+    Kit.setBusy(Kit.product(), true, { button: '#s-sign' });
+    setTimeout(function () { Kit.go('receipt'); Kit.toast(C.ui.toastSigned); }, 1400);
+  }
+  document.getElementById('s-sign').addEventListener('click', function () { if (this.getAttribute('aria-busy') !== 'true') sign(); });
+  document.getElementById('s-confirm-decline').addEventListener('click', function () { Kit.dialog.close(); Kit.go('declined'); });
+  document.getElementById('kd-toast-ok').addEventListener('click', function () { Kit.toast(C.ui.toastSigned); });
+  document.getElementById('kd-toast-err').addEventListener('click', function () { Kit.toast('Couldn\'t download the PDF. Try again.', { tone: 'error' }); });
+
+  function fill() { document.getElementById('s-c1').checked = true; Kit.signature.set('#s-sig', C.facts.persona.name); }
+
+  Kit.init({
+    title: 'Shared design kit',
+    states: [
+      { id: 'tokens', label: 'Tokens and type', group: 'Foundations' },
+      { id: 'controls', label: 'Buttons, chips, stepper', group: 'Components', enter: function () { Kit.stepper('#kd-stepper', 1); } },
+      { id: 'consent', label: 'Consent card, facts, 8821 summary, expanders', group: 'Components',
+        enter: function () { Kit.form.showErrors([{ input: '#kd-c3', message: C.ui.errors.checkbox }]); } },
+      { id: 'consent-open', label: 'Consent components, expanders open', group: 'Components', view: 'consent',
+        enter: function () { Kit.expander.openAll(); } },
+      { id: 'feedback', label: 'Signature, errors, alerts', group: 'Components',
+        enter: function () {
+          Kit.signature.set('#kd-sig1', 'Jordan A. Rivera');
+          Kit.signature.set('#kd-sig2', 'Jordan');
+          Kit.form.validate({ scope: '[data-state="feedback"]', signature: '#kd-sig2', checks: [], summary: '#kd-summary', focus: false });
+        } },
+      { id: 'documents', label: 'Document card, receipt', group: 'Components' },
+      { id: 'records-inline', label: 'Records list (inline)', group: 'Components' },
+      { id: 'legal-inline', label: 'Full consent + E-SIGN (inline)', group: 'Components' },
+
+      { id: 'sample', label: '1. Sample: initial', group: 'Sample flow' },
+      { id: 'sample-progress', label: '2. Sample: in progress', group: 'Sample flow', view: 'sample', enter: fill },
+      { id: 'sample-error', label: '3. Sample: validation error', group: 'Sample flow', view: 'sample',
+        enter: function () { Kit.form.validate({ checks: [{ input: '#s-c1' }], signature: '#s-sig', focus: false }); } },
+      { id: 'sample-expanded', label: '4. Sample: details expanded', group: 'Sample flow', view: 'sample', enter: function () { Kit.expander.openAll(); } },
+      { id: 'sample-signing', label: '10. Sample: signing', group: 'Sample flow', view: 'sample',
+        enter: function () { fill(); Kit.setBusy(Kit.product(), true, { button: '#s-sign' }); Kit.scrollTo(Kit.$('.sign-row'), 'nearest'); } },
+      { id: 'sample-failed', label: '11. Sample: signing failed', group: 'Sample flow', view: 'sample',
+        enter: function () { fill(); var a = document.getElementById('s-failed'); a.hidden = false; Kit.$('#s-sign .btn__label').textContent = 'Try again'; Kit.scrollTo(a); } },
+      { id: 'receipt', label: '12. Receipt', group: 'Sample flow' },
+      { id: 'declined', label: '13. Declined', group: 'Sample flow' },
+
+      { id: 'dlg-records', label: 'Records we\'ll check, and why', group: 'Dialogs', view: 'sample', enter: function () { Kit.openRecords(); } },
+      { id: 'dlg-viewer', label: 'Form 8821 viewer (on request)', group: 'Dialogs', view: 'sample', enter: function () { Kit.openViewer(); } },
+      { id: 'dlg-viewer-100', label: 'Form 8821 viewer, 100%, page 2', group: 'Dialogs', view: 'sample', enter: function () { Kit.openViewer({ zoom: 'actual', page: 2 }); } },
+      { id: 'dlg-viewer-signed', label: 'Signed Form 8821 viewer', group: 'Dialogs', view: 'receipt', enter: function () { Kit.openViewer({ signed: true }); } },
+      { id: 'dlg-consent', label: 'Full consent document', group: 'Dialogs', view: 'sample', enter: function () { Kit.openFullConsent(); } },
+      { id: 'dlg-esign', label: 'Electronic records terms', group: 'Dialogs', view: 'sample', enter: function () { Kit.openEsignTerms(); } },
+      { id: 'dlg-why', label: 'Why LifeLock needs this (half-sheet)', group: 'Dialogs', view: 'sample', enter: function () { Kit.openWhyLifeLock(); } },
+      { id: 'dlg-not-now', label: '9. "Not now" confirmation', group: 'Dialogs', view: 'sample', enter: function () { Kit.dialog.open('dlg-not-now'); } },
+      { id: 'dlg-stacked', label: 'Stacked: records + viewer', group: 'Dialogs', view: 'sample', enter: function () { Kit.openRecords(); Kit.openViewer(); } },
+      { id: 'dlg-details', label: 'Details center (top)', group: 'Detail path', view: 'sample', enter: function () { Kit.openDetails(); } },
+      { id: 'dlg-details-records', label: 'Details center at "records"', group: 'Detail path', view: 'sample', enter: function () { Kit.openDetails('records'); } },
+      { id: 'dlg-details-faq', label: 'Details center at "faq"', group: 'Detail path', view: 'sample', enter: function () { Kit.openDetails('faq'); } },
+      { id: 'toast', label: 'Toast', group: 'Dialogs', view: 'sample', enter: function () { Kit.toast(C.ui.toastSigned, { timeout: 0 }); } }
+    ],
+    reset: function () {
+      document.getElementById('s-failed').hidden = true;
+      var l = Kit.$('#s-sign .btn__label'); if (l) l.textContent = 'Sign and turn on';
+    }
+  });
+})();
+</script>
+</body>
+</html>

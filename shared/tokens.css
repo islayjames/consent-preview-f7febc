@@ -1,0 +1,324 @@
+/* ==========================================================================
+   tokens.css: design tokens for the LifeLock x Tax Guardian consent prototypes
+   --------------------------------------------------------------------------
+   Two skins, switched with the data-skin attribute on <html>:
+     :root, [data-skin="ll2026"]   LifeLock 2026 relaunch (teal). DEFAULT.
+     [data-skin="demo"]            "Demo skin (Aug 2026 handoff)": black chrome,
+                                   yellow action, Manrope (skin-kit.jsx SKIN_LIFELOCK).
+
+   Sources
+     LL2026: research/gen-brand-and-consent-patterns.md §1.2 (measured from
+             lifelock.norton.com/styles/styles.css, 2026-11-28).
+     Demo:   research/skin-zip/lifelock_skin_handoff/src/skin-kit.jsx SKIN_LIFELOCK,
+             research/lifelock-demo.md §2.4.
+
+   Rule: kit.css and every option page use ONLY the semantic tokens below.
+   Never hard-code a hex value in a component.
+
+   Contrast notes (measured, white background unless stated)
+     --c-ink         #161616  18.1:1      --c-ink-2      #555551  7.5:1 (7.1:1 on cream)
+     --c-primary     #00445A  10.6:1      --c-link       #00445A  10.6:1
+     --c-focus       #017A96  4.97:1      --c-success    #146E3C  5.6:1 on its tint
+     --c-error       #A63A00  6.6:1 / 5.8:1 on --c-error-surface
+     Demo: --c-ink-3 #6E6E73 4.85:1 on #FAFAF8; --c-error #C42B1C 4.95:1 on #FDECEA
+
+   WHY THE LL2026 ERROR COLOUR IS #A63A00
+     LifeLock 2026 has no red. Its status-error token (#E07100, shared with warning)
+     measures 3.2:1 on white and 2.9:1 on its own tint, so it fails WCAG 1.4.3 for
+     text at any size we use, and fails 1.4.11 (3:1) as a border on the tint.
+     #A63A00 keeps LifeLock's warm orange hue (same family as #E07100, darkened in
+     HSL lightness only) and measures 6.6:1 on white and 5.8:1 on #FEF0E9, so it
+     passes AA for body text, for the 2px error border and for the error icon.
+     #E07100 is kept as --c-warning-accent for decorative bars only.
+     Errors never rely on colour alone: every error has an icon, the word-level
+     message, aria-invalid, and a thicker border. Confirm with Gen brand.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500&family=IBM+Plex+Mono:wght@500;600&display=swap");
+
+:root,
+[data-skin="ll2026"] {
+  color-scheme: light;
+
+  /* ---- Brand / action ---------------------------------------------------- */
+  --c-primary: #00445A;            /* primary pill fill, headings accents */
+  --c-primary-hover: #017A96;      /* LifeLock brand-secondary */
+  --c-primary-ink: #FFFFFF;        /* label on primary */
+  --c-primary-border: #00445A;
+  --c-primary-border-hover: #017A96;
+
+  --c-secondary-bg: transparent;
+  --c-secondary-ink: #00445A;
+  --c-secondary-border: #00445A;
+  --c-secondary-hover-bg: #F8F8F7;
+  --c-secondary-hover-ink: #161616;
+  --c-secondary-hover-border: #161616;
+
+  --c-quiet-ink: #00445A;          /* text-only buttons */
+  --c-quiet-hover-bg: #E8F2F5;
+
+  --c-disabled-bg: #CDCCCB;
+  --c-disabled-ink: #5E5E5C;       /* disabled UI is exempt from 1.4.3; darkened from #888887 for legibility (3.9:1 on #CDCCCB) */
+
+  /* ---- Chrome (brand bar, dark surfaces) --------------------------------- */
+  --c-chrome: #00445A;
+  --c-chrome-ink: #FFFFFF;
+  --c-chrome-ink-dim: rgba(255, 255, 255, 0.80);
+  --c-chrome-line: rgba(255, 255, 255, 0.18);
+
+  /* ---- Surfaces ---------------------------------------------------------- */
+  --c-page: #F7FBFC;               /* host page background (bg-brand-light) */
+  --c-surface: #FFFFFF;            /* cards, modal body */
+  --c-surface-2: #F8F8F7;          /* muted panels, table stripes (bg-muted) */
+  --c-surface-3: #EDEDEB;          /* viewer canvas, wells */
+  --c-accent-surface: #FEF9EE;     /* cream: facts table, promos (bg-accent) */
+  --c-accent-line: #E8E1CF;        /* warm border for cream surfaces */
+  --c-tint: #E8F2F5;               /* teal tint (bg-brand-tint-light) */
+  --c-tint-2: #D9E9EE;             /* highlight-brand-light */
+  --c-tint-ink: #00445A;
+  --c-selected-surface: #F7FBFC;   /* checked consent card */
+  --c-selected-line: #00445A;
+
+  /* ---- Ink --------------------------------------------------------------- */
+  --c-ink: #161616;                /* body text */
+  --c-ink-2: #555551;              /* secondary text, 7.5:1 */
+  --c-ink-3: #6B6B67;              /* placeholder / meta, 5.35:1 (never for consent copy) */
+  --c-heading: #00445A;            /* LifeLock headings are teal */
+  --c-link: #00445A;               /* NOT #607E95 (4.27:1, fails) */
+  --c-link-hover: #017A96;
+  --c-signature-ink: #0A2E6B;      /* typed signature, never re-skinned */
+
+  /* ---- Lines ------------------------------------------------------------- */
+  --c-line: #E3E3E2;               /* card borders, dividers */
+  --c-line-soft: #EFEFEE;
+  --c-line-strong: #717171;        /* form controls, 4.9:1 */
+
+  /* ---- Status ------------------------------------------------------------ */
+  --c-success: #146E3C;            /* success-strong: text + icons */
+  --c-success-accent: #16A761;     /* decorative only */
+  --c-success-surface: #E8F4E4;
+  --c-error: #A63A00;              /* see header note */
+  --c-error-surface: #FEF0E9;
+  --c-warning-accent: #E07100;     /* decorative only (3.2:1) */
+  --c-info: #0F5FC4;
+  --c-info-surface: #EAF2FD;
+
+  /* ---- Focus ------------------------------------------------------------- */
+  --c-focus: #017A96;              /* LifeLock focus-ring token */
+  --c-focus-halo: rgba(1, 122, 150, 0.22);
+  --focus-ring: 0 0 0 2px var(--c-surface), 0 0 0 4px var(--c-focus);
+
+  /* ---- Checkbox ---------------------------------------------------------- */
+  --c-check-bg: #00445A;
+  --c-check-ink: #FFFFFF;
+  --c-check-border: #00445A;
+
+  /* ---- Overlay ----------------------------------------------------------- */
+  --c-scrim: rgba(0, 31, 41, 0.62);
+  --c-scrim-dialog: rgba(0, 31, 41, 0.48);
+
+  /* ---- Partner (Tax Guardian) ------------------------------------------- */
+  --c-partner: #1657B0;
+
+  /* ---- Host page (LifeLock member dashboard backdrop) -------------------- */
+  --c-host-nav: #FFFFFF;
+  --c-host-nav-ink: #161616;
+  --c-host-nav-active: #00445A;
+  --c-host-hero: #00445A;
+  --c-host-hero-ink: #FFFFFF;
+
+  /* ---- Type -------------------------------------------------------------- */
+  --font-body: "Inter Tight", Arial, sans-serif;
+  --font-display: "Inter Tight", Arial, sans-serif;
+  --font-display-serif: "Playfair Display", Georgia, serif; /* LL h0/h1 only (host greeting) */
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-signature: "Inter Tight", Arial, sans-serif;
+
+  --fw-body: 400;
+  --fw-medium: 500;
+  --fw-strong: 600;
+  --fw-display: 500;               /* LL headings are 500 with positive tracking */
+  --fw-button: 500;
+
+  --tracking-body: 0.32px;
+  --tracking-display: 0.4px;
+  --tracking-caps: 0.96px;
+
+  /* Type scale (px / line-height). Consent copy is NEVER below --fs-body. */
+  --fs-xs: 12px;   --lh-xs: 16px;  /* labels / chips / toolbar only */
+  --fs-sm: 14px;   --lh-sm: 22px;  /* meta, never consent copy */
+  --fs-body: 16px; --lh-body: 24px;
+  --fs-lg: 18px;   --lh-lg: 26px;
+  --fs-h5: 20px;   --lh-h5: 28px;
+  --fs-h4: 24px;   --lh-h4: 32px;
+  --fs-h3: 28px;   --lh-h3: 36px;
+  --fs-h2: 32px;   --lh-h2: 40px;
+
+  /* ---- Shape ------------------------------------------------------------- */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-chip: 6px;
+  --radius-control: 8px;
+  --radius-card: 8px;
+  --radius-lg: 16px;
+  --radius-modal: 20px;
+  --radius-pill: 9999px;
+  --btn-border-w: 2px;
+
+  /* ---- Spacing (LifeLock scale 0/2/4/8/12/16/20/24/32/40/48/56/64) -------- */
+  --sp-0: 0;
+  --sp-half: 2px;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-14: 56px;
+  --sp-16: 64px;
+
+  /* ---- Elevation --------------------------------------------------------- */
+  --shadow-resting: 0 6px 24px rgba(22, 22, 22, 0.08);
+  --shadow-floating: 0 4px 20px rgba(0, 0, 0, 0.12);
+  --shadow-overlay: 0 12px 24px -12px rgba(0, 0, 0, 0.10);
+  --shadow-modal: 0 24px 60px rgba(0, 31, 41, 0.38), 0 2px 8px rgba(0, 31, 41, 0.16);
+  --shadow-dialog: 0 18px 48px rgba(0, 31, 41, 0.28);
+
+  /* ---- Motion ------------------------------------------------------------ */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-slow: 320ms;
+
+  /* ---- Layout ------------------------------------------------------------ */
+  --modal-w: 780px;
+  --sheet-w: 402px;
+  --content-max: 600px;            /* reading column inside the modal */
+  --tap: 44px;                     /* minimum target (WCAG 2.5.8 + LifeLock) */
+}
+
+/* ==========================================================================
+   Reviewer chrome (toolbar, notes panel, stage canvas). NOT product UI, so it
+   is identical in both skins and deliberately uses the system font.
+   ========================================================================== */
+:root {
+  --rt-bg: #14171C;
+  --rt-bg-2: #232831;
+  --rt-line: #3A414D;
+  --rt-ink: #FFFFFF;
+  --rt-ink-2: #C4CAD4;          /* 10.6:1 on --rt-bg */
+  --rt-accent: #7DD3E8;         /* pressed state / focus on dark, 11:1 */
+  --rt-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --stage-bg: #D9DDE2;          /* mobile-view canvas behind the phone */
+  --notes-bg: #FCFBF8;
+  --notes-ink: #1D2128;
+  --notes-ink-2: #4A515C;
+  --notes-line: #E2E0DA;
+  --notes-w: 420px;
+  --risk-high: #9B1C1C;  --risk-high-bg: #FDECEC;
+  --risk-med:  #8A4B00;  --risk-med-bg:  #FFF2DE;
+  --risk-low:  #146E3C;  --risk-low-bg:  #E8F4E4;
+}
+
+/* ==========================================================================
+   Demo skin: "Demo skin (Aug 2026 handoff)", SKIN_LIFELOCK in skin-kit.jsx
+   ========================================================================== */
+[data-skin="demo"] {
+  --c-primary: #FBE122;            /* yellow ACTION only, never a large surface */
+  --c-primary-hover: #FFEB5A;
+  --c-primary-ink: #1A1A1A;        /* 13.2:1 on yellow */
+  --c-primary-border: #1A1A1A;
+  --c-primary-border-hover: #1A1A1A;
+
+  --c-secondary-bg: #FFFFFF;
+  --c-secondary-ink: #1A1A1A;
+  --c-secondary-border: #1A1A1A;
+  --c-secondary-hover-bg: #F5F5F3;
+  --c-secondary-hover-ink: #1A1A1A;
+  --c-secondary-hover-border: #1A1A1A;
+
+  --c-quiet-ink: #1F5FCC;
+  --c-quiet-hover-bg: #EEF3FC;
+
+  --c-disabled-bg: #EFEFEC;
+  --c-disabled-ink: #626266;
+
+  --c-chrome: #1A1A1A;
+  --c-chrome-ink: #FFFFFF;
+  --c-chrome-ink-dim: rgba(255, 255, 255, 0.72);
+  --c-chrome-line: rgba(255, 255, 255, 0.14);
+
+  --c-page: #F5F5F3;
+  --c-surface: #FFFFFF;
+  --c-surface-2: #FAFAF8;
+  --c-surface-3: #EFEFEC;
+  --c-accent-surface: #FFF8CF;     /* tint */
+  --c-accent-line: #F3DC4E;
+  --c-tint: #FFF8CF;
+  --c-tint-2: #FFF1A3;
+  --c-tint-ink: #1A1A1A;
+  --c-selected-surface: #FFFDF0;
+  --c-selected-line: #1A1A1A;
+
+  --c-ink: #1A1A1A;
+  --c-ink-2: #3C3C40;
+  --c-ink-3: #6E6E73;
+  --c-heading: #1A1A1A;
+  --c-link: #1F5FCC;               /* 5.9:1 */
+  --c-link-hover: #1648A0;
+
+  --c-line: #E4E4E1;
+  --c-line-soft: #EFEFEC;
+  --c-line-strong: #6E6E73;
+
+  --c-success: #12703C;
+  --c-success-accent: #12703C;
+  --c-success-surface: #E7F4EC;
+  --c-error: #C42B1C;              /* handoff danger, 4.95:1 on its tint */
+  --c-error-surface: #FDECEA;
+  --c-warning-accent: #8A5A00;
+  --c-info: #1F5FCC;
+  --c-info-surface: #EEF3FC;
+
+  /* Yellow fails 3:1 as a ring on white, so the ring is ink with a yellow halo. */
+  --c-focus: #1A1A1A;
+  --c-focus-halo: #FBE122;
+  --focus-ring: 0 0 0 2px #FBE122, 0 0 0 4px #1A1A1A;
+
+  --c-check-bg: #FBE122;
+  --c-check-ink: #1A1A1A;
+  --c-check-border: #1A1A1A;
+
+  --c-scrim: rgba(20, 24, 31, 0.58);
+  --c-scrim-dialog: rgba(20, 24, 31, 0.46);
+
+  --c-host-nav: #1A1A1A;
+  --c-host-nav-ink: #FFFFFF;
+  --c-host-nav-active: #FBE122;
+  --c-host-hero: #1A1A1A;
+  --c-host-hero-ink: #FFFFFF;
+
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-display-serif: "Manrope", system-ui, sans-serif;
+  --font-signature: "Manrope", system-ui, sans-serif;
+
+  --fw-display: 800;
+  --fw-button: 700;
+  --fw-strong: 700;
+  --tracking-body: 0;
+  --tracking-display: -0.5px;
+  --tracking-caps: 0.6px;
+
+  --radius-chip: 8px;
+  --radius-control: 12px;
+  --radius-card: 16px;
+  --radius-modal: 16px;
+  --btn-border-w: 1.5px;
+
+  --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.40);
+  --shadow-dialog: 0 18px 48px rgba(0, 0, 0, 0.30);
+}

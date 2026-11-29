@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en" data-skin="ll2026" data-viewport="desktop" data-sigmode="single">
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option 4 · Streamlined but complete</title>
+<link rel="stylesheet" href="shared/tokens.css">
+<link rel="stylesheet" href="shared/kit.css">
+<link rel="stylesheet" href="option-4.css">
+</head>
+<body class="kit-app">
+
+<!-- ========== Reviewer toolbar (outside the product, always on top) ========== -->
+<header class="rt" data-toolbar>
+  <div class="rt__id">
+    <span class="rt__badge">Option 4</span>
+    <span class="rt__title" data-rt-title>Streamlined but complete</span>
+    <span class="rt__sub">Lowest risk</span>
+  </div>
+  <div class="rt__controls">
+    <label class="rt__field"><span>State</span>
+      <select class="rt__select" data-rt-state aria-label="Jump to state"></select>
+    </label>
+    <button type="button" class="rt__step" data-rt-prev aria-label="Previous state">&#8249;</button>
+    <button type="button" class="rt__step" data-rt-next aria-label="Next state">&#8250;</button>
+    <div class="rt__seg" role="group" aria-label="Viewport">
+      <button type="button" data-rt-vp="desktop" aria-pressed="true">Desktop</button>
+      <button type="button" data-rt-vp="mobile" aria-pressed="false">Mobile</button>
+    </div>
+    <div class="rt__seg" role="group" aria-label="Skin">
+      <button type="button" data-rt-skin="ll2026" aria-pressed="true">LifeLock 2026</button>
+      <button type="button" data-rt-skin="demo" aria-pressed="false">Demo skin<span class="rt__hide-sm"> (Aug 2026 handoff)</span></button>
+    </div>
+    <button type="button" class="rt__btn" id="rt-perdoc" aria-pressed="false" title="Variant for counsel: one typed name per document instead of one for all three"><span class="o4-long">Per-document signatures</span><span class="o4-short">Per-doc</span></button>
+    <button type="button" class="rt__btn" id="rt-fail" aria-pressed="false" title="The next Sign attempt fails with a network error"><span class="o4-long">Simulate failure</span><span class="o4-short">Fail</span></button>
+    <button type="button" class="rt__btn" data-rt-notes aria-pressed="false" aria-controls="notes">Notes</button>
+    <a class="rt__link" href="index.html">All options</a>
+  </div>
+</header>
+
+<div class="stage">
+  <div class="stage__canvas">
+    <div class="host" data-host></div>
+    <div class="device" data-device>
+      <section class="pm" data-product aria-label="IRS Tax Monitoring setup">
+        <div class="pm__brandbar" data-brandbar></div>
+        <div class="pm__cobrand" data-cobrand></div>
+
+        <div class="pm__body">
+          <div class="pm__inner">
+
+            <!-- ================= ONE LONG PAGE: summary, 3 documents, signature ================= -->
+            <div data-state="review" id="scr-review">
+              <div class="stack stack-lg">
+                <header class="o4-top">
+                  <span class="pill-verified"><svg class="i i--sm" aria-hidden="true"><use href="#i-shield-check"></use></svg>Identity verified</span>
+                  <h1 class="h1 o4-h1">Turn on IRS tax-fraud alerts</h1>
+                  <p class="lede o4-lede">LifeLock alerts you if your IRS records show signs that someone is using your identity.</p>
+                </header>
+
+                <dl class="facts" id="o4-facts" aria-label="The key terms"></dl>
+                <div data-render="details-entry"></div>
+
+                <div class="o4-rv-head" id="o4-docs-head">
+                  <h2 class="h3 o4-h2">Read and agree to 3 documents</h2>
+                  <p class="o4-count" id="o4-count" aria-live="polite"><b data-agreed>0</b> of 3 agreed</p>
+                </div>
+
+                <div class="o4-docs">
+                  <article class="doc-card o4-card" id="doc-a" data-doc="a" data-card="open" aria-labelledby="doc-a-t">
+                    <h3 class="o4-card__h">
+                      <button type="button" class="o4-card__toggle" id="doc-a-btn" aria-expanded="true" aria-controls="doc-a-panel" data-toggle>
+                        <span class="doc-card__letter o4-card__letter" aria-hidden="true"><span class="o4-card__l">A</span><svg class="i i--sm o4-card__tick"><use href="#i-check"></use></svg></span>
+                        <span class="o4-card__titles">
+                          <span class="doc-card__title" id="doc-a-t"><span class="sr-only">Document A: </span>Form 8821: Authorize IRS access</span>
+                          <span class="doc-card__sub">IRS Tax Information Authorization for Tax Guardian, LLC</span>
+                        </span>
+                        <span class="o4-card__status" data-status-chip></span>
+                        <span class="o4-card__chev" aria-hidden="true"><svg class="i"><use href="#i-chevron-down"></use></svg></span>
+                      </button>
+                    </h3>
+                    <div class="o4-card__content" id="doc-a-panel" role="region" aria-labelledby="doc-a-t" data-card-content>
+                      <div class="doc-card__body prose o4-doc">
+                        <div data-render="8821-summary"></div>
+                        <p class="o4-records">Your IRS income tax records: account, return and wage &amp; income transcripts.</p>
+                      </div>
+                    </div>
+                    <div class="cc o4-cc">
+                      <input class="cc__input" type="checkbox" id="c-a">
+                      <label class="cc__label" for="c-a">
+                        <span class="cc__box" aria-hidden="true"><svg class="i"><use href="#i-check"></use></svg></span>
+                        <span class="cc__text"><span class="cc__title">I authorize Form 8821 as summarized</span></span>
+                      </label>
+                      <p class="cc__error" hidden></p>
+                    </div>
+                    <div class="o4-docsig" data-docsig hidden></div>
+                  </article>
+                  <article class="doc-card o4-card" id="doc-b" data-doc="b" data-card="open" aria-labelledby="doc-b-t">
+                    <h3 class="o4-card__h">
+                      <button type="button" class="o4-card__toggle" id="doc-b-btn" aria-expanded="true" aria-controls="doc-b-panel" data-toggle>
+                        <span class="doc-card__letter o4-card__letter" aria-hidden="true"><span class="o4-card__l">B</span><svg class="i i--sm o4-card__tick"><use href="#i-check"></use></svg></span>
+                        <span class="o4-card__titles">
+                          <span class="doc-card__title" id="doc-b-t"><span class="sr-only">Document B: </span>Consent to use your tax information</span>
+                          <span class="doc-card__sub">Tax Guardian, LLC</span>
+                        </span>
+                        <span class="o4-card__status" data-status-chip></span>
+                        <span class="o4-card__chev" aria-hidden="true"><svg class="i"><use href="#i-chevron-down"></use></svg></span>
+                      </button>
+                    </h3>
+                    <div class="o4-card__content" id="doc-b-panel" role="region" aria-labelledby="doc-b-t" data-card-content>
+                      <div class="doc-card__body prose o4-doc" id="doc-b-body"></div>
+                    </div>
+                    <div class="cc o4-cc">
+                      <input class="cc__input" type="checkbox" id="c-b">
+                      <label class="cc__label" for="c-b">
+                        <span class="cc__box" aria-hidden="true"><svg class="i"><use href="#i-check"></use></svg></span>
+                        <span class="cc__text"><span class="cc__title">I consent to this use</span></span>
+                      </label>
+                      <p class="cc__error" hidden></p>
+                    </div>
+                    <div class="o4-docsig" data-docsig hidden></div>
+                  </article>
+                  <article class="doc-card o4-card" id="doc-c" data-doc="c" data-card="open" aria-labelledby="doc-c-t">
+                    <h3 class="o4-card__h">
+                      <button type="button" class="o4-card__toggle" id="doc-c-btn" aria-expanded="true" aria-controls="doc-c-panel" data-toggle>
+                        <span class="doc-card__letter o4-card__letter" aria-hidden="true"><span class="o4-card__l">C</span><svg class="i i--sm o4-card__tick"><use href="#i-check"></use></svg></span>
+                        <span class="o4-card__titles">
+                          <span class="doc-card__title" id="doc-c-t"><span class="sr-only">Document C: </span>Consent to disclose to Gen Digital Inc. (LifeLock)</span>
+                          <span class="doc-card__sub">Tax Guardian, LLC to Gen Digital Inc.</span>
+                        </span>
+                        <span class="o4-card__status" data-status-chip></span>
+                        <span class="o4-card__chev" aria-hidden="true"><svg class="i"><use href="#i-chevron-down"></use></svg></span>
+                      </button>
+                    </h3>
+                    <div class="o4-card__content" id="doc-c-panel" role="region" aria-labelledby="doc-c-t" data-card-content>
+                      <div class="doc-card__body prose o4-doc" id="doc-c-body"></div>
+                    </div>
+                    <div class="cc o4-cc">
+                      <input class="cc__input" type="checkbox" id="c-c">
+                      <label class="cc__label" for="c-c">
+                        <span class="cc__box" aria-hidden="true"><svg class="i"><use href="#i-check"></use></svg></span>
+                        <span class="cc__text"><span class="cc__title">I consent to this disclosure</span></span>
+                      </label>
+                      <p class="cc__error" hidden></p>
+                    </div>
+                    <div class="o4-docsig" data-docsig hidden></div>
+                  </article>
+                </div>
+
+                <!-- ---------- Signature: inline at the end of the page (not sticky) ---------- -->
+                <section class="o4-sign" id="o4-sign" aria-labelledby="o4-sign-t">
+                  <h2 class="h3 o4-h2" id="o4-sign-t">Sign</h2>
+                  <div class="sig" data-signature data-singlesig>
+                    <div class="sig__head">
+                      <label class="sig__label" id="sig-label" for="sig">Type your full legal name to sign</label>
+                      <span class="sig__date">Date <b><time data-sig-date></time></b></span>
+                    </div>
+                    <div class="sig__box"><span class="sig__x" aria-hidden="true">×</span>
+                      <input class="sig__input" id="sig" type="text" aria-describedby="sig-note sig-hint"></div>
+                    <p class="field-error" hidden></p>
+                    <p class="o4-sign__note" id="sig-note"><svg class="i i--sm" aria-hidden="true"><use href="#i-pen"></use></svg><span>Your typed name signs all three documents, each dated today.</span></p>
+                    <p class="sig__hint" id="sig-hint">Your typed name is your electronic signature, with the same legal effect as signing on paper.</p>
+                  </div>
+                  <p class="o4-sign__per" data-persig hidden>Each document above has its own signature line.</p>
+                  <p class="o4-sign__aside"><button type="button" class="link" data-open="consent">Read the full consent document</button></p>
+                  <div class="err-summary o4-summary" id="rv-summary" data-error-summary hidden></div>
+                  <div class="alert alert--error" id="rv-failed" role="alert" hidden><svg class="i" aria-hidden="true"><use href="#i-alert"></use></svg><div><p class="alert__title">Signing didn't finish</p><p class="alert__body">We couldn't reach Tax Guardian to finish signing. Nothing was lost: your choices and typed name are still here. Check your connection and try again.</p></div></div>
+                  <div class="actions o4-actions">
+                    <button type="button" class="btn btn--secondary" data-dialog-open="dlg-not-now">Not now</button>
+                    <button type="button" class="btn btn--primary" id="sign"><span class="spinner" aria-hidden="true"></span><span class="btn__label">Sign all and turn on alerts</span></button>
+                  </div>
+                </section>
+                <aside class="dc-confirm o4-flag" data-reviewer-only><span class="dc-confirm__label">Reviewer flag</span>
+                  <p><b>Single vs per-document signatures.</b> <span data-mode-copy="single">One typed name signs A, B and C, each dated. Whether one §6.02(b) entry may sign separate §7216 documents is unverified (<code>esign.md</code> §4(c), §5 Q6). Switch on "Per-document signatures" in the toolbar to compare.</span><span data-mode-copy="per" hidden>Variant: a typed name under each document (3 signing acts). Closest to Rev. Proc. 2013-14 Example 2. Turn the toolbar toggle off to compare with one signature.</span></p></aside>
+              </div>
+            </div>
+
+            <!-- ================= RECEIPT ================= -->
+            <div data-state="receipt" id="scr-receipt"><div id="o4-receipt"></div></div>
+
+            <!-- ================= DECLINED ================= -->
+            <div data-state="declined">
+              <div class="stack stack-lg o4-declined">
+                <div class="o4-declined__icon"><svg class="i i--lg" aria-hidden="true"><use href="#i-shield"></use></svg></div>
+                <h1 class="h1">IRS Tax Monitoring is off</h1>
+                <p class="body muted">Nothing was shared and no form was filed. Your LifeLock plan keeps working as it does today. You can turn this on any time from your dashboard.</p>
+                <div class="actions o4-center"><button type="button" class="btn btn--primary" data-restart>Back to dashboard</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- No .pm__footer: every action sits inline at the end of the page (round 2: no sticky signature bar). -->
+
+        <!-- ================= Page dialogs ================= -->
+        <div class="dlg dlg--center" id="dlg-not-now" hidden>
+          <div class="dlg__backdrop" data-dialog-close></div>
+          <div class="dlg__panel" role="dialog" aria-modal="true" aria-labelledby="dlg-not-now-title" aria-describedby="dlg-not-now-body" tabindex="-1">
+            <div class="dlg__head"><div class="dlg__titles"><h2 class="dlg__title" id="dlg-not-now-title">Turn on IRS Tax Monitoring later?</h2></div>
+              <button type="button" class="icon-btn" data-dialog-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+            <div class="dlg__body"><p class="body" id="dlg-not-now-body">Nothing will be shared and no form will be filed. Your LifeLock plan keeps working as it does today. You can turn on IRS Tax Monitoring any time from your dashboard.</p></div>
+            <div class="dlg__foot"><div class="actions actions--end">
+              <button type="button" class="btn btn--secondary" data-dialog-close data-autofocus>Go back</button>
+              <button type="button" class="btn btn--primary" id="confirm-decline">Not now</button>
+            </div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ========== Reviewer notes panel (off by default) ========== -->
+  <aside class="notes" id="notes" data-notes hidden aria-labelledby="notes-title">
+    <div class="notes__head"><h2 class="notes__title" id="notes-title">Reviewer notes</h2>
+      <button type="button" class="notes__close" data-notes-close aria-label="Close notes">&times;</button></div>
+
+    <div class="notes__state" data-note-state="review-progress review-cards">Each document is an accordion. Checking its box folds the text away about half a second later (never before), and the header shows "Agreed". The checkbox stays visible when the text is folded, and the header reopens it at any time.</div>
+    <div class="notes__state" data-note-state="error error-partial perdoc-error">The error summary sits inline, directly above the Sign button (no sticky footer). It names each unagreed document and links to it. Focus moves to the first problem (Login.gov, <code>gen-brand-and-consent-patterns.md</code> §2.7). The button stays enabled.</div>
+    <div class="notes__state" data-note-state="perdoc perdoc-progress perdoc-error">Per-document signature variant: a name field under each document's checkbox. A document folds only once its box is checked and its name is valid.</div>
+    <div class="notes__state" data-note-state="expanded">Every document agreed and reopened. The documents are the detail; deeper detail is in the Details center and the records modal.</div>
+
+    <h3>Summary</h3>
+    <p>One long page in normal document flow: the key-terms table, then three separately titled documents (8821, use, disclose) as accordions, each with its own checkbox, then one inline signature block at the end of the page, then the receipt. Nothing is sticky and there are no scroll-box windows; the signature scrolls in the page flow like the LifeLock demo's sign block (<code>lifelock-demo.md</code>).<br>The Rev. Proc. 2013-14 §5.04(1)(a), (c) and (d) statements appear verbatim; the 8821 is a summary with the PDF on request.<br>Tax years: 2025 through 2029 (last year, this year and the next three).</p>
+    <p class="notes__cite">E-SIGN §7001(c) consumer disclosures omitted per TG decision: research found they are probably not triggered (see research/esign.md).</p>
+
+    <h3>What Gen gets</h3>
+    <p>A calm top of page (a key-terms table) instead of today's wall of text, and no separate pre-step. The legal text is broken into three short, named documents that fold away as each is agreed, so the page shrinks as the member progresses. It is the structure most defensible to a regulator, which matters for a Gen Digital brand under the 2024 FTC Avast order (brief §9).</p>
+
+    <div class="notes__metric o4-metrics">
+      <div><b id="m-w-top">0</b><span>words above the first document (key terms)</span></div>
+      <div><b id="m-w-review">0</b><span>words, whole page (all documents open)</span></div>
+      <div><b id="m-w-folded">0</b><span>words, whole page (all documents folded)</span></div>
+      <div><b id="m-w-receipt">0</b><span>words, receipt</span></div>
+      <div><b>3</b><span>checkboxes (one per document)</span></div>
+      <div><b id="m-sigs">1</b><span id="m-sigs-l">typed signature (signs 3 documents)</span></div>
+    </div>
+    <p class="notes__cite">Word counts are computed from the DOM: visible text including buttons, excluding reviewer flags and the reviewer toolbar. "All documents open" is the pristine first view.</p>
+
+    <h3>What counsel must accept</h3>
+    <table class="risk-table">
+      <thead><tr><th>Item</th><th>How addressed / remaining gap</th><th>Risk</th></tr></thead>
+      <tbody>
+        <tr><td>Separate documents, separate affirmative acts</td><td>The closest of the four options to strict §7216 and Rev. Proc. compliance: use and disclose are separate titled documents, each with its own unchecked box directly after its text. The 8821 has its own card and box. <span class="notes__cite">legal-7216.md §5; esign.md §4(c)</span></td><td><span class="risk risk--low">Low</span></td></tr>
+        <tr><td>Mandatory statements</td><td>§5.04(1)(c) in B, §5.04(1)(a) in C, §5.04(1)(d) in both. Verbatim, never collapsed, 16px. <span class="notes__cite">legal-7216.md risk table, "Dropping the verbatim Rev. Proc. statements"</span></td><td><span class="risk risk--low">Low</span></td></tr>
+        <tr><td>One signature across three documents</td><td>One typed name, with the date shown, signs A, B and C. Each document must be "signed and dated"; whether one §6.02(b) entry can sign separate documents is unverified. The <b>Per-document signatures</b> toolbar variant mitigates this. <span class="notes__cite">esign.md §4(c), §5 Q6; legal-7216.md §5</span></td><td><span class="risk risk--med">Medium</span></td></tr>
+        <tr><td>Name substitution</td><td>"Tax Guardian, LLC" replaces "we"/"our". This also changed one verb: "If we obtain" became "If Tax Guardian, LLC obtains". Rev. Proc. §5.04(1) allows substituting the name only. <span class="notes__cite">CONTENT.revProc.substitutionNote</span></td><td><span class="risk risk--low">Low</span></td></tr>
+        <tr><td>"Tax return preparation services"</td><td>The verbatim (a) and (c) statements say consent is not required "to engage Tax Guardian, LLC's tax return preparation services". Tax Guardian provides none, and the full consent says it "does not prepare or file tax returns". The text is mandatory if §7216 applies but inaccurate on its face. <b>Counsel to decide.</b> <span class="notes__cite">legal-7216.md §1; rev-proc-2013-14.txt §5.04(1)</span></td><td><span class="risk risk--med">Medium</span></td></tr>
+        <tr><td>Three documents on one page</td><td>The documents share one long page. §5.03 requires that text on each screen pertain "solely" to its consent, and §301.6103(c)-1(e)(1)(B) applies to the 8821. The cards are visually separate documents, but a strict reading may want one screen per document. <span class="notes__cite">esign.md §3.4, §4(c), §5 Q3</span></td><td><span class="risk risk--med">Medium</span></td></tr>
+        <tr><td>Form 8821 on request</td><td>The research rates this High. It is settled by brief §0. <span class="notes__cite">legal-7216.md risk table</span></td><td><span class="risk risk--med">Settled</span></td></tr>
+        <tr><td>Gen data flow (DRAFT, brief §0b.5)</td><td>The "Sharing" row in the key terms is new DRAFT copy: LifeLock sends Tax Guardian the name, address, date of birth and SSN, and Tax Guardian sends LifeLock alerts, which can include IRS record details. Card C still quotes the verbatim "Designated recipients" data list (SSN, filing status, transcript data). Until counsel decides whether that list changes, the surface and the document describe the flow differently. <span class="notes__cite">brief §0b; legal-7216.md §6</span></td><td><span class="risk risk--med">Medium</span></td></tr>
+        <tr><td>Key terms on the first layer</td><td>The key-terms table at the top of the page shows the recipient (Gen Digital Inc.), the data (including SSN), the purpose, the duration and how to stop. Cards B and C carry the verbatim terms. Nothing is restated beyond that (brief §0b.2): one "View Form 8821 (PDF)" and one "Records we'll check, and why" on the page. <span class="notes__cite">brief §9; esign.md §4 "Layered disclosures"</span></td><td><span class="risk risk--low">Low</span></td></tr>
+        <tr><td>Statement order</td><td>In B and C, the purpose and recipient text comes before the mandatory statements. §5.04(1) fixes the order of the statements relative to each other only, as far as the research found. <span class="notes__cite">esign.md §3.4</span></td><td><span class="risk risk--low">Low</span></td></tr>
+        <tr><td>Draft "why" copy, weak records</td><td>The records "why" text is DRAFT (irs-8821-and-forms.md B2). The research rates Sec. 4980H CIV PEN, SSA earnings, 5498/1099-SA/5498-SA and Forms 940/941 as Weak. They are still shown. <span class="notes__cite">irs-8821-and-forms.md §B2–B3</span></td><td><span class="risk risk--med">Medium</span></td></tr>
+        <tr><td>E-SIGN consumer consent</td><td>Omitted per TG decision: research found the §7001(c) consumer disclosures are probably not triggered for an IRS authorization and a §7216 consent. <span class="notes__cite">research/esign.md</span></td><td><span class="risk risk--med">Settled</span></td></tr>
+        <tr><td>Copies at execution</td><td>The receipt gives the signed 8821 PDF, and each consent separately (print or save, with the signature and date). <span class="notes__cite">esign.md §4 "Required artifacts"; §301.7216-3(c)(3)</span></td><td><span class="risk risk--low">Low</span></td></tr>
+        <tr><td>Conditioning</td><td>Cards B and C quote only "Purpose and scope", "Designated recipients" and "How long this lasts". The sentence "Refusing to sign may limit…" appears only in the full consent modal. "Not now" is symmetric and says the plan is unaffected. <span class="notes__cite">esign.md §5 Q7</span></td><td><span class="risk risk--low">Low</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3>Open questions</h3>
+    <ol>
+      <li>One typed signature for all three documents, or one per document? Compare the two with the toolbar toggle.</li>
+      <li>Should A, B and C each be their own screen, under a strict reading of §5.03 "solely"? That would turn this page into a three-step flow.</li>
+      <li>How should the "tax return preparation services" wording in the mandatory statements be handled, given that Tax Guardian provides none?</li>
+      <li>Is the verb conformance ("If Tax Guardian, LLC obtains") acceptable?</li>
+      <li>The full current consent combines use and disclosure in one document. Should it stay available as a reference ("Read the full consent document") next to the separated B and C?</li>
+      <li>Gen unknowns, kept out of the copy: <span id="o4-unknowns"></span></li>
+      <li>The Details center still describes the consent's own duration as "three years from the date you sign" (verbatim consent term). Counsel to confirm that this sits correctly next to the 2025–2029 tax years.</li>
+    </ol>
+  </aside>
+</div>
+
+<script src="shared/content.js"></script>
+<script src="shared/kit.js"></script>
+<script src="option-4.js"></script>
+</body>
+</html>

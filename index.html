@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Consent Design Options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F2A33;--ink2:#4A5F66;--teal:#00445A;--teal2:#017A96;--cream:#FEF9EE;--line:#E3E7E8;--bg:#F6F8F8;--card:#fff;
+--hi:#A63A00;--hibg:#FFF1E8;--md:#7A5A00;--mdbg:#FFF6D6;--lo:#1E6B3A;--lobg:#E7F5EC}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif}
+header{background:var(--teal);color:#fff;padding:40px 16px 32px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+h1{font-size:32px;line-height:1.15;margin:0 0 8px;font-weight:700;letter-spacing:-.4px}
+header p{margin:0;max-width:760px;opacity:.9}
+.tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin-bottom:10px}
+.spectrum{margin:28px 0 8px;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--ink2)}
+.spectrum .bar{flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,#E5541B,#E8B100,#2E8B57)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin:16px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:box-shadow .15s,transform .15s}
+.card:hover{box-shadow:0 8px 28px rgba(0,40,55,.12);transform:translateY(-2px)}
+.card img{display:block;width:100%;aspect-ratio:1280/820;object-fit:cover;object-position:top;border-bottom:1px solid var(--line);background:var(--cream)}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.num{font-size:13px;font-weight:600;color:var(--ink2);letter-spacing:.05em;text-transform:uppercase}
+h2{margin:0;font-size:21px;line-height:1.2;color:var(--teal)}
+.desc{margin:0;color:var(--ink2);font-size:15px}
+.risk{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
+.r-hi{color:var(--hi);background:var(--hibg)}.r-md{color:var(--md);background:var(--mdbg)}.r-lo{color:var(--lo);background:var(--lobg)}
+dl{margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+dt{color:var(--ink2)}dd{margin:0;font-weight:600}
+.open{margin-top:auto;padding-top:8px;font-weight:600;color:var(--teal2)}
+section.notes{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:48px}
+section.notes h3{margin:0 0 10px;font-size:18px;color:var(--teal)}
+section.notes ul{margin:0;padding-left:20px;color:var(--ink2)}
+section.notes li{margin:4px 0}
+footer{color:var(--ink2);font-size:13px;padding:0 0 40px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="tag">Tax Guardian · internal review draft</div>
+  <h1>IRS tax-fraud alerts: consent design options</h1>
+  <p>Four ways to collect the Form 8821 authorization and the data-sharing consent inside LifeLock, ranging from the simplest, highest-risk version to a streamlined but complete one. Each page includes every state, the full legal text behind links, a "See every detail" center, and reviewer notes (use the <b>Notes</b> button in each page's toolbar).</p>
+</div></header>
+
+<main class="wrap">
+  <div class="spectrum"><span>Simplest · higher legal risk</span><span class="bar" aria-hidden="true"></span><span>More complete · lower risk</span></div>
+
+  <div class="grid">
+    <a class="card" href="option-1.html">
+      <img src="thumbs/option-1.png" alt="Option 1 first screen">
+      <div class="body">
+        <span class="num">Option 1</span>
+        <h2>One screen, one tap</h2>
+        <span class="risk r-hi">Highest risk</span>
+        <p class="desc">A single LifeLock card: key facts table, one checkbox, one typed signature.</p>
+        <dl><dt>Screens</dt><dd>1</dd><dt>Checkboxes</dt><dd>1</dd><dt>Signatures</dt><dd>1</dd><dt>Words to signature</dt><dd>167</dd></dl>
+        <span class="open">Open Option 1 →</span>
+      </div>
+    </a>
+    <a class="card" href="option-2.html">
+      <img src="thumbs/option-2.png" alt="Option 2 first screen">
+      <div class="body">
+        <span class="num">Option 2</span>
+        <h2>Two permissions</h2>
+        <span class="risk r-hi">High risk</span>
+        <p class="desc">A card per permission (view IRS records; use and share with LifeLock), then sign once on a confirmation card.</p>
+        <dl><dt>Screens</dt><dd>1</dd><dt>Checkboxes</dt><dd>2</dd><dt>Signatures</dt><dd>1</dd><dt>Words on screen</dt><dd>360</dd></dl>
+        <span class="open">Open Option 2 →</span>
+      </div>
+    </a>
+    <a class="card" href="option-3.html">
+      <img src="thumbs/option-3.png" alt="Option 3 first screen">
+      <div class="body">
+        <span class="num">Option 3</span>
+        <h2>Two short steps</h2>
+        <span class="risk r-md">Medium risk</span>
+        <p class="desc">A two-step wizard: sign the Form 8821, then agree to use and sharing in a separate step.</p>
+        <dl><dt>Steps</dt><dd>2</dd><dt>Checkboxes</dt><dd>3</dd><dt>Signatures</dt><dd>2</dd><dt>Words per step</dt><dd>169 / 308</dd></dl>
+        <span class="open">Open Option 3 →</span>
+      </div>
+    </a>
+    <a class="card" href="option-4.html">
+      <img src="thumbs/option-4.png" alt="Option 4 first screen">
+      <div class="body">
+        <span class="num">Option 4</span>
+        <h2>Streamlined but complete</h2>
+        <span class="risk r-lo">Lowest risk</span>
+        <p class="desc">One page: key terms, then the three documents as folding sections with a checkbox each, then one signature.</p>
+        <dl><dt>Screens</dt><dd>1</dd><dt>Checkboxes</dt><dd>3</dd><dt>Signatures</dt><dd>1</dd><dt>Words before documents</dt><dd>196</dd></dl>
+        <span class="open">Open Option 4 →</span>
+      </div>
+    </a>
+  </div>
+
+  <section class="notes">
+    <h3>Common to all four options</h3>
+    <ul>
+      <li>Only Tax Guardian, LLC is named on signing screens. Named tax professionals and CAF details appear in the Details center.</li>
+      <li>Tax years 2025 through 2029: last year, this year and the next three.</li>
+      <li>Lasts until November 28, 2029, or until the member revokes consent in the LifeLock app or cancels their LifeLock subscription.</li>
+      <li>The Form 8821 PDF is always one click away and never forced. No E-SIGN acknowledgement step.</li>
+      <li>Full legal text is the approved consent, verbatim. Surface copy, "Why?" explanations and Details content are drafts for review; items marked [TG TO CONFIRM] or [GEN TO CONFIRM] are open.</li>
+    </ul>
+  </section>
+  <footer>Draft for internal Tax Guardian review. Sample signer and data are fictitious. Not legal advice.</footer>
+</main>
+</body>
+</html>

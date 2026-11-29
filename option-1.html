@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en" data-skin="ll2026" data-viewport="desktop">
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option 1 · One screen, one tap</title>
+<link rel="stylesheet" href="shared/tokens.css">
+<link rel="stylesheet" href="shared/kit.css">
+<link rel="stylesheet" href="option-1.css">
+</head>
+<body class="kit-app">
+
+<!-- ========== Reviewer toolbar (outside the product, always on top) ========== -->
+<header class="rt" data-toolbar>
+  <div class="rt__id">
+    <span class="rt__badge">Option 1</span>
+    <span class="rt__title" data-rt-title>One screen, one tap</span>
+    <span class="rt__sub">Highest risk</span>
+  </div>
+  <div class="rt__controls">
+    <label class="rt__field"><span>State</span>
+      <select class="rt__select" data-rt-state aria-label="Jump to state"></select>
+    </label>
+    <button type="button" class="rt__step" data-rt-prev aria-label="Previous state">&#8249;</button>
+    <button type="button" class="rt__step" data-rt-next aria-label="Next state">&#8250;</button>
+    <div class="rt__seg" role="group" aria-label="Viewport">
+      <button type="button" data-rt-vp="desktop" aria-pressed="true">Desktop</button>
+      <button type="button" data-rt-vp="mobile" aria-pressed="false">Mobile</button>
+    </div>
+    <div class="rt__seg" role="group" aria-label="Skin">
+      <button type="button" data-rt-skin="ll2026" aria-pressed="true">LifeLock 2026</button>
+      <button type="button" data-rt-skin="demo" aria-pressed="false">Demo skin<span class="rt__hide-sm"> (Aug 2026 handoff)</span></button>
+    </div>
+    <button type="button" class="rt__btn" id="rt-fail" aria-pressed="false" title="When on, pressing Sign fails with a network error">Simulate failure</button>
+    <button type="button" class="rt__btn" data-rt-notes aria-pressed="false" aria-controls="notes">Notes</button>
+    <a class="rt__link" href="index.html">All options</a>
+  </div>
+</header>
+
+<div class="stage">
+  <div class="stage__canvas">
+    <div class="host" data-host></div>
+    <div class="device" data-device>
+      <section class="pm" data-product aria-label="IRS Tax Monitoring setup">
+        <div class="pm__brandbar" data-brandbar></div>
+        <div class="pm__cobrand" data-cobrand></div>
+
+        <div class="pm__body">
+          <div class="pm__inner">
+
+            <!-- ================= MAIN: the one screen ================= -->
+            <div data-state="main" id="first-screen">
+              <div class="err-summary" data-error-summary hidden></div>
+
+              <div id="surface" class="o1-surface">
+                <header class="o1-head">
+                  <span class="pill-verified"><svg class="i i--sm" aria-hidden="true"><use href="#i-shield-check"></use></svg>Identity verified</span>
+                  <h1 class="h1">Turn on IRS tax-fraud alerts</h1>
+                </header>
+
+                <!-- Facts table: every key term on the first layer (brief §9). It IS this option's Form 8821 summary
+                     (who, records, years, read-only, Line 5) next to the screen's one "View Form 8821 (PDF)" (brief §0, §0b.2). -->
+                <section class="o1-facts" aria-labelledby="o1-facts-title">
+                  <h2 class="sr-only" id="o1-facts-title">What you're agreeing to</h2>
+                  <dl class="facts">
+                    <div class="facts__row"><dt>What</dt>
+                      <dd><span class="o1-fact">Your IRS income tax records (account, return and wage &amp; income transcripts) for tax years 2025 through 2029: last year, this year and the next three.
+                        <button type="button" class="link o1-reclink" data-open="records">Records we'll check, and why</button></span></dd></div>
+                    <div class="facts__row"><dt>Who</dt>
+                      <dd><span class="o1-fact">Tax Guardian, LLC (IRS designee).</span><span data-why="parties" data-why-sr="Why? Who is named"></span></dd></div>
+                    <div class="facts__row o1-row--key"><dt>Shared with</dt>
+                      <dd><span class="o1-fact"><b>Gen Digital Inc. (LifeLock)</b> and its service providers. LifeLock gives Tax Guardian your name, address, date of birth and SSN; Tax Guardian sends back alerts, which can include IRS details such as a changed address or an unfamiliar employer.</span><span data-why="gen" data-why-sr="Why? Sharing with Gen Digital"></span></dd></div>
+                    <div class="facts__row"><dt>Purpose</dt>
+                      <dd><span class="o1-fact">To spot identity theft and tax fraud, and alert you.</span><span data-why="overview" data-why-sr="Why? Purpose"></span></dd></div>
+                    <div class="facts__row"><dt>Limits</dt>
+                      <dd><span class="o1-fact">Read-only. Replaces earlier 8821s on file.</span><span data-why="line5" data-why-sr="Why? Read-only and earlier Form 8821 authorizations"></span></dd></div>
+                    <div class="facts__row"><dt>How long</dt>
+                      <dd><span class="o1-fact">Until November 28, 2029, or until you revoke your consent (in the LifeLock app) or cancel your LifeLock subscription.</span><span data-why="revoke" data-why-sr="Why? How long and how to cancel"></span></dd></div>
+                  </dl>
+                  <div class="o1-docs">
+                    <button type="button" class="btn btn--secondary" data-open="viewer"><svg class="i" aria-hidden="true"><use href="#i-file"></use></svg>View Form 8821 (PDF)</button>
+                  </div>
+                </section>
+
+                <!-- The ONE checkbox: names both parties and both acts (Meyer v. Uber) -->
+                <div class="cc o1-cc">
+                  <input class="cc__input" type="checkbox" id="c1">
+                  <label class="cc__label" for="c1">
+                    <span class="cc__box" aria-hidden="true"><svg class="i"><use href="#i-check"></use></svg></span>
+                    <span class="cc__text"><span class="cc__title">I authorize Tax Guardian, LLC to access my IRS records using Form 8821, and to use them and share what it finds with Gen Digital Inc. (LifeLock), as described above.</span></span>
+                  </label>
+                  <p class="cc__error" hidden></p>
+                </div>
+              </div>
+
+              <!-- Signature: flows directly after the checkbox (consent precedes signing; not sticky) -->
+              <section class="o1-signarea" aria-label="Sign">
+                <div class="alert alert--error o1-failed" id="failed" role="alert" hidden tabindex="-1">
+                  <svg class="i" aria-hidden="true"><use href="#i-alert"></use></svg>
+                  <div><p class="alert__title">Signing didn't finish</p>
+                    <p class="alert__body">We couldn't reach Tax Guardian to finish signing. Nothing was lost: your choice and typed name are still here. Check your connection and try again.</p></div>
+                </div>
+
+
+                <div class="o1-sign">
+                  <div class="sig" data-signature>
+                    <div class="sig__head">
+                      <label class="sig__label" for="sig">Type your full legal name to sign</label>
+                      <span class="sig__date">Date <b><time data-sig-date></time></b></span>
+                    </div>
+                    <div class="sig__box"><span class="sig__x" aria-hidden="true">×</span>
+                      <input class="sig__input" id="sig" type="text" aria-describedby="sig-hint"></div>
+                    <p class="field-error" hidden></p>
+                    <p class="sig__hint" id="sig-hint">Your typed name is your electronic signature, with the same legal effect as signing on paper.</p>
+                  </div>
+                  <div class="o1-actions">
+                    <button type="button" class="btn btn--primary" id="sign"><span class="spinner" aria-hidden="true"></span><span class="btn__label">Sign and turn on alerts</span></button>
+                    <button type="button" class="btn btn--secondary" data-dialog-open="dlg-not-now">Not now</button>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Detail path + rights: below the consent, outside the word budget -->
+              <div class="o1-after">
+                <div data-render="details-entry"></div>
+                <p class="o1-rights">Questions about misuse of your tax information? Contact TIGTA at <span class="o1-nowrap">1-800-366-4484</span>. <button type="button" class="link" data-open="consent">Full consent document</button></p>
+              </div>
+            </div>
+
+            <!-- ================= RECEIPT ================= -->
+            <div data-state="receipt" id="receipt-view"></div>
+
+            <!-- ================= DECLINED ================= -->
+            <div data-state="declined">
+              <div class="stack stack-lg o1-declined">
+                <div class="o1-declined__icon"><svg class="i i--lg" aria-hidden="true"><use href="#i-shield"></use></svg></div>
+                <h1 class="h1">IRS Tax Monitoring is off</h1>
+                <p class="body">Nothing was shared and no form was filed. Your LifeLock plan keeps working as it does today.</p>
+                <p class="body">You can turn on IRS tax-fraud alerts any time from your dashboard.</p>
+                <div class="actions o1-center">
+                  <button type="button" class="btn btn--primary" id="back-dash">Back to dashboard</button>
+                  <button type="button" class="btn btn--secondary" id="restart">Turn on alerts now</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= Not now ================= -->
+        <div class="dlg dlg--center" id="dlg-not-now" hidden>
+          <div class="dlg__backdrop" data-dialog-close></div>
+          <div class="dlg__panel" role="dialog" aria-modal="true" aria-labelledby="dlg-not-now-title" aria-describedby="dlg-not-now-body" tabindex="-1">
+            <div class="dlg__head">
+              <div class="dlg__titles"><h2 class="dlg__title" id="dlg-not-now-title">Turn on IRS Tax Monitoring later?</h2></div>
+              <button type="button" class="icon-btn" data-dialog-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"></use></svg></button>
+            </div>
+            <div class="dlg__body"><p class="body" id="dlg-not-now-body"></p></div>
+            <div class="dlg__foot"><div class="actions actions--end">
+              <button type="button" class="btn btn--secondary" data-dialog-close data-autofocus>Go back</button>
+              <button type="button" class="btn btn--primary" id="confirm-decline">Not now</button>
+            </div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ========== Reviewer notes panel (off by default) ========== -->
+  <aside class="notes" id="notes" data-notes hidden aria-labelledby="notes-title">
+    <div class="notes__head"><h2 class="notes__title" id="notes-title">Reviewer notes</h2>
+      <button type="button" class="notes__close" data-notes-close aria-label="Close notes">&times;</button></div>
+
+    <div class="notes__state" data-note-state="error error-name error-box">Inline, specific errors (Login.gov pattern, <span class="notes__cite">gen-brand §2.7</span>). Focus moves to the first problem; the button stays enabled. Errors clear as each field is fixed.</div>
+    <div class="notes__state" data-note-state="failed">Toolbar "Simulate failure" makes real signing fail. "Try again" keeps the box and the typed name.</div>
+    <div class="notes__state" data-note-state="viewer viewer-100">The 8821 opens only from a click (brief §0). It is never shown automatically.</div>
+
+    <p><b>Summary.</b> A single short page in normal flow, styled as a LifeLock onboarding card: a facts table with every key term, one combined checkbox, and the typed signature inline straight after. No modal, no sticky footer, no scroll box (round 2).<br>It is research Concept A, the floor Gen asked for. It is the baseline to argue from, not the recommendation.</p>
+
+    <div class="notes__metric">
+      <div><b data-wordcount="#surface"></b><span>words above the signature (headline to checkbox)</span></div>
+      <div><b id="wc-all"></b><span>words visible before any expansion (incl. sign area, detail entry, TIGTA line)</span></div>
+      <div><b>1</b><span>checkbox</span></div>
+      <div><b>1</b><span>typed signature</span></div>
+      <div><b>1</b><span>screen</span></div>
+    </div>
+    <p>E-SIGN §7001(c) consumer disclosures omitted per TG decision: research found they are probably not triggered (see research/esign.md)</p>
+
+    <h3>What Gen gets</h3>
+    <ul>
+      <li>One screen, one checkbox, one name: the lowest-friction flow in the set. No step, no scroll gate, no wall of text.</li>
+      <li>Every key fact is on the surface in a calm facts table (who, what and which tax years, the data flow with LifeLock, why, limits, how long and how to cancel), so nothing reads as hidden.</li>
+      <li>The depth lives one tap away: "Why?" on every row and "See every detail".</li>
+    </ul>
+
+    <h3>What counsel must accept</h3>
+    <table class="risk-table">
+      <thead><tr><th>Risk</th><th>Detail</th><th>Level</th></tr></thead>
+      <tbody>
+        <tr><td>1. One checkbox bundles the 8821 with use and disclosure</td>
+          <td>One act covers the 8821, Tax Guardian's use and the Gen disclosure. High under (a): one document can't authorize both uses and disclosures. High under (b) as well, because the box also executes the 8821. <span class="notes__cite">legal-7216.md, Risk table, row "1 checkbox"</span> <span class="notes__cite">esign.md §4(a)</span> <span class="notes__cite">esign.md §3.7</span></td>
+          <td><span class="risk risk--high">High</span></td></tr>
+        <tr><td>2. §7216 mandatory statements omitted</td>
+          <td>Rev. Proc. 2013-14 §5.04(1)(a), (c), (d) do not appear. If §7216 applies (theory a), the consent is invalid. Low under (b), but the memo advises keeping statements needed to avoid deception, such as "federal law may not protect your tax return information" after disclosure. That line is not on this surface; it appears only in the full document. <span class="notes__cite">legal-7216.md, Risk table, row "Dropping the verbatim Rev. Proc. statements"</span> <span class="notes__cite">legal-7216.md §4(a)</span></td>
+          <td><span class="risk risk--high">High (a)</span></td></tr>
+        <tr><td>3. The 8821 is not a separate document</td>
+          <td>The 8821 must be a "separate written document pertaining solely to the authorized disclosure", on screens that pertain solely to it. Here it shares a screen, a checkbox and a signature with the Tax Guardian/Gen consent. High under both theories. <span class="notes__cite">§301.6103(c)-1(b)(1), (e)(1), as cited in legal-7216.md exec. summary ¶8 and §5</span></td>
+          <td><span class="risk risk--high">High</span></td></tr>
+        <tr><td>4. Meyer v. Uber mitigation</td>
+          <td>One action may do two things only if the screen says so explicitly. The label names both parties (Tax Guardian, LLC; Gen Digital Inc.) and both acts (access via Form 8821; use and share), directly above the signature. This mitigates but does not cure risks 1 and 3: Sgouros / Lee v. Intelius cut the other way if the act reads as "the 8821". <span class="notes__cite">esign.md §3.5 (Meyer, Sgouros, Berman)</span> <span class="notes__cite">brief §9</span></td>
+          <td><span class="risk risk--med">Med</span></td></tr>
+        <tr><td>5. 8821 on request</td>
+          <td>Settled by Tax Guardian (brief §0). Research rates sign-a-summary as high risk. <span class="notes__cite">legal-7216.md, Risk table, last row</span></td>
+          <td><span class="risk risk--med">Settled</span></td></tr>
+        <tr><td>6. Surface brevity</td>
+          <td>Key terms are visible (FTC Avast order), but tersely: the WHY row names the core purpose only (support, restoration and security purposes are in the Details center and full document), and HOW LONG shows email only for cancelling (revocation by mail is in the full document). <span class="notes__cite">legal-7216.md §4(b)</span> <span class="notes__cite">esign.md §4, "Layered disclosures"</span></td>
+          <td><span class="risk risk--med">Medium</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3>Copy status</h3>
+    <ul>
+      <li>All surface copy is DRAFT UX COPY. Round 1 (brief §0b.5): LifeLock already holds name, address, DOB and SSN and sends them to Tax Guardian, so the surface now describes that flow ("Shared with" row) instead of listing those identifiers as shared. The "Shared with" row says alerts can include IRS details, and the checkbox says "share what it finds", because IRS-derived details (a changed address, an unfamiliar employer) are return information that §6103(c) requires express permission to disclose (Sgouros).</li>
+      <li>"Why" text in the records modal is DRAFT research copy (<span class="notes__cite">irs-8821-and-forms.md B2</span>). Weak-rated records stay in scope and are flagged there.</li>
+      <li>The full consent and the E-SIGN terms are verbatim.</li>
+    </ul>
+
+    <h3>Open questions</h3>
+    <ol>
+      <li>Is one combined checkbox acceptable to counsel under theory (b) if the 8821 is split out? If not, this option is a reference point only.</li>
+      <li>Should "federal law may not protect your information once shared" be on the surface? It adds about 12 words.</li>
+      <li>Does Gen Digital use the data for its own purposes or marketing? Unknown; the surface says nothing either way (<span class="notes__cite">legal-7216.md §4(b)</span>).</li>
+      <li>Which Gen entity actually receives the data? The surface names Gen Digital Inc.</li>
+      <li>The surface says "Until November 28, 2029, or until you revoke your consent or cancel your LifeLock subscription." Revocation is through the LifeLock app (TG decision, 29 Nov 2026). <b>Counsel:</b> the verbatim consent still says revocation is "by written notice to support@taxguardian.com or by mail", and does not mention cancelling the LifeLock subscription; the full text needs updating to match. Confirm that an in-app revocation counts as "written" revocation, and that Tax Guardian files the 8821 withdrawal with the IRS on the member's behalf.</li>
+      <li><b>Line 5 (open, Tax Guardian to decide).</b> Leaving Line 5 unchecked is the IRS default: filing revokes every earlier 8821 on file, including one held by the member's accountant. Keeping them means checking Line 5 and attaching a copy of each; Tax Guardian doesn't hold those copies, so an optional "Keep an existing authorization?" upload would be needed. Line 4 is not viable (not recorded on the CAF; mail or fax only; no online e-signature). The surface keeps one factual line ("Replaces earlier 8821s on file").</li>
+      <li><b>Full consent data list.</b> The verbatim full consent still lists name, address and SSN as shared with Gen Digital Inc. Whether to change that approved list to match the reframed surface is counsel's call.</li>
+    </ol>
+  </aside>
+</div>
+
+<script src="shared/content.js"></script>
+<script src="shared/kit.js"></script>
+<script src="option-1.js"></script>
+</body>
+</html>

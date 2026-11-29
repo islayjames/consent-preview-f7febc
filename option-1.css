@@ -1,0 +1,79 @@
+/* Option 1: One screen, one tap. Tokens only. */
+
+.o1-surface { display: flex; flex-direction: column; gap: var(--sp-5, 20px); }
+.o1-head .h1 { margin: 12px 0 4px; }
+.o1-head .lede { margin: 0; color: var(--c-ink-2); }
+
+/* Facts table: wider label column so "STOP ANY TIME" fits in two lines max */
+.o1-facts .facts__row { grid-template-columns: 136px 1fr; }
+.o1-facts .facts dd { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.o1-fact { flex: 1 1 auto; min-width: 0; }
+.o1-fact b { font-weight: var(--fw-strong); color: var(--c-heading); }
+.o1-facts .facts dd .why-link { flex: none; margin: -2px 0 0; }
+.o1-nowrap { white-space: nowrap; }
+
+.o1-docs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; }
+.o1-reclink { display: block; margin-top: 4px; text-align: left; }
+
+/* The single checkbox: the strongest element on the page */
+.o1-cc { border-width: 2px; border-color: var(--c-primary-border); }
+
+/* Detail path + rights (below the consent) */
+.o1-after { margin-top: var(--sp-6, 24px); display: flex; flex-direction: column; gap: 14px; }
+.o1-rights { margin: 0; color: var(--c-ink); }
+.o1-rights .link { display: inline; }
+
+/* Sign area: flows right after the checkbox */
+.o1-signarea { margin-top: var(--sp-6, 24px); padding-top: var(--sp-6, 24px); border-top: 1px solid var(--c-line); }
+
+/* E-SIGN strip: muted, visually separate from the consent text */
+.o1-esign {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px;
+  margin: 0 0 20px; padding: 10px 14px; border-radius: var(--radius-control, 8px);
+  background: var(--c-surface-2); color: var(--c-ink-2);
+}
+.o1-esign .i { color: var(--c-ink-2); }
+.o1-esign .link { display: inline; }
+.o1-failed { margin-bottom: 16px; }
+
+.o1-sign { display: grid; grid-template-columns: 1fr; grid-template-areas: "sig" "actions"; gap: 16px 12px; align-items: center; }
+.o1-sign > .sig { grid-area: sig; }
+.o1-sign .sig__hint { margin-top: 6px; }
+.o1-actions { grid-area: actions; display: flex; flex-direction: row-reverse; justify-content: flex-start; gap: 12px; }
+
+/* Declined */
+.o1-declined { text-align: center; padding-top: 32px; }
+.o1-declined .body { margin: 0; }
+.o1-declined__icon { margin: 0 auto; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--c-surface-2); color: var(--c-ink-2); }
+.o1-center { justify-content: center; flex-wrap: wrap; }
+
+/* Mobile */
+[data-viewport="mobile"] .o1-facts .facts__row { grid-template-columns: 1fr; position: relative; }
+[data-viewport="mobile"] .o1-facts .facts dd .why-link { position: absolute; top: 8px; right: 0; }
+[data-viewport="mobile"] .o1-facts .facts dt { padding-right: 84px; min-height: 30px; }
+[data-viewport="mobile"] .o1-docs { flex-direction: column; align-items: stretch; }
+[data-viewport="mobile"] .o1-docs .btn { width: 100%; justify-content: center; }
+[data-viewport="mobile"] .o1-after { margin-top: 20px; }
+[data-viewport="mobile"] .o1-declined .actions { flex-direction: column; align-items: stretch; }
+[data-viewport="mobile"] .o1-sign { grid-template-columns: 1fr; grid-template-areas: "sig" "actions"; }
+[data-viewport="mobile"] .o1-actions { flex-direction: column; align-items: stretch; }
+[data-viewport="mobile"] .o1-actions .btn { width: 100%; justify-content: center; }
+
+/* Reviewer notes: long citations wrap inside the risk table (kit sets nowrap) */
+.notes .risk-table { width: 100%; table-layout: fixed; }
+.notes .risk-table th:nth-child(1), .notes .risk-table td:nth-child(1) { width: 26%; }
+.notes .risk-table th:nth-child(3), .notes .risk-table td:nth-child(3) { width: 72px; }
+.notes .risk-table .notes__cite { white-space: normal; overflow-wrap: anywhere; display: inline; }
+
+/* ---------- Round 2 (§0c.2): a single short page, LifeLock onboarding card ----------
+   Not a modal over the dashboard: the LifeLock bar is the page header and the
+   whole consent is one white card in normal page flow. The signature sits
+   inline straight after the key terms. No sticky footer, no scroll box. */
+.host { display: none; }
+.stage__canvas { background: var(--c-page); }
+[data-viewport="mobile"] .device { background: var(--c-page); }
+.pm { width: 100%; max-width: none; background: transparent; box-shadow: none; border-radius: 0; }
+.pm__cobrand { background: transparent; border-bottom: 0; }
+.pm__inner { max-width: 640px; margin: 8px auto 40px; background: var(--c-surface);
+  border-radius: var(--radius-modal); box-shadow: 0 2px 16px rgba(0, 40, 60, 0.08); padding: 32px 40px 36px; }
+[data-viewport="mobile"] .pm__inner { margin: 0 0 24px; border-radius: 0; box-shadow: none; padding: 24px 20px 28px; }

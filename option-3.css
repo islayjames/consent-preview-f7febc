@@ -1,0 +1,107 @@
+/* Option 3 · Two short steps. Option-specific layout. Tokens only. */
+
+/* Progress */
+.o3-progress { margin: 0 0 var(--sp-5); padding-bottom: var(--sp-4); border-bottom: 1px solid var(--c-line-soft); }
+.o3-progress .stepper__num .i { width: 14px; height: 14px; }
+[data-viewport="mobile"] .o3-progress { margin-bottom: var(--sp-5, 20px); }
+
+/* Step heading */
+.o3-head > * { margin: 0; }
+.o3-head .pill-verified { margin-bottom: var(--sp-3); }
+.o3-head .eyebrow { margin-bottom: var(--sp-1); }
+.o3-head .lede { margin-top: var(--sp-2); }
+
+/* Generic card */
+.o3-card { border: 1px solid var(--c-line); border-radius: var(--radius-card); background: var(--c-surface); padding: var(--sp-5, 20px) var(--sp-6); }
+.o3-card > * + * { margin-top: var(--sp-3); }
+.o3-card h2 { margin: 0; }
+.o3-card__head { display: flex; align-items: flex-start; gap: var(--sp-3); }
+.o3-card__head h2 { flex: 0 1 auto; }
+.o3-card__icon { width: 40px; height: 40px; flex: none; border-radius: 10px; display: grid; place-items: center; background: var(--c-tint); color: var(--c-tint-ink); }
+.o3-card__sub { margin: 2px 0 0; color: var(--c-ink-2); }
+.o3-card__foot { margin: var(--sp-3) 0 0; }
+.o3-card .exp { margin-top: var(--sp-2); }
+.o3-card .ticks { margin: var(--sp-3) 0 0; }
+.o3-card .downloads { margin-top: var(--sp-4); }
+.o3-card .dc-confirm { margin-top: var(--sp-3); }
+[data-viewport="mobile"] .o3-card { padding: var(--sp-4) var(--sp-4); }
+.o3-card .esign-list { margin-top: var(--sp-2); }
+
+/* Step 1: locked 8821 checkbox after signing */
+.cc.o3-locked .cc__label { cursor: default; }
+.cc.o3-locked .cc__input:disabled + .cc__label { opacity: 1; }
+
+/* Step 1 signed footer */
+.o3-done { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; }
+.o3-done__info { display: grid; gap: var(--sp-1); justify-items: start; }
+.o3-done__meta { margin: 0; color: var(--c-ink); }
+.o3-done .actions { flex-wrap: nowrap; }
+[data-viewport="mobile"] .o3-done { flex-direction: column; align-items: stretch; }
+[data-viewport="mobile"] .o3-done .actions { flex-direction: column-reverse; align-items: stretch; }
+[data-viewport="mobile"] .o3-done .actions .btn { width: 100%; }
+
+/* Step 0 footer */
+.o3-bar { display: flex; justify-content: flex-end; gap: var(--sp-3); flex-wrap: wrap; }
+[data-viewport="mobile"] .o3-bar { flex-direction: column-reverse; }
+[data-viewport="mobile"] .o3-bar .btn { width: 100%; }
+
+/* Step 2: signed 8821 chip row */
+.o3-signed { display: flex; align-items: center; gap: var(--sp-2) var(--sp-3); flex-wrap: wrap; padding: var(--sp-3) var(--sp-4); border-radius: var(--radius-card); background: var(--c-success-surface); }
+.o3-signed__meta { color: var(--c-ink); }
+.o3-signed__link { margin-left: auto; }
+[data-viewport="mobile"] .o3-signed__link { margin-left: 0; }
+
+/* Step 2: key terms block */
+.o3-terms { border: 1px solid var(--c-accent-line); border-radius: var(--radius-card); background: var(--c-accent-surface); padding: var(--sp-4) var(--sp-6) var(--sp-5, 20px); }
+.o3-terms h2 { margin: 0 0 var(--sp-2); }
+.o3-terms .terms { background: transparent; }
+.o3-terms .terms__row { border-top-color: var(--c-accent-line); }
+.o3-terms .callout { margin-top: var(--sp-3); background: var(--c-surface); }
+[data-viewport="mobile"] .o3-terms { padding: var(--sp-4); }
+
+/* Step 2: choices */
+.o3-choices { border: 0; margin-left: 0; margin-right: 0; margin-bottom: 0; padding: 0; min-width: 0; }
+.o3-choices legend { padding: 0; margin: 0 0 var(--sp-3); }
+.o3-more { display: grid; gap: var(--sp-3); justify-items: start; }
+.o3-more .exp { width: 100%; }
+
+/* TIGTA line */
+.o3-rights { display: flex; gap: var(--sp-3); align-items: flex-start; margin-bottom: 0; padding: var(--sp-4); border-radius: var(--radius-card); background: var(--c-surface-2); color: var(--c-ink); }
+.o3-rights > .i { flex: none; margin-top: 2px; color: var(--c-ink-2); }
+.o3-rights a { overflow-wrap: anywhere; }
+
+/* End states */
+.o3-end-head > * { margin: 0; }
+.o3-end-head .h1 { margin-top: var(--sp-1); }
+.o3-end-head .lede { margin-top: var(--sp-2); }
+.o3-end-head--center { text-align: center; padding-top: var(--sp-8); align-items: center; }
+.o3-end-head--center .body { max-width: 520px; margin: 0 auto; }
+.o3-end-icon { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--c-surface-2); color: var(--c-ink-2); margin: 0 0 var(--sp-4); }
+.o3-end-head--center .o3-end-icon { margin: 0 auto; }
+.o3-end-icon--half { background: var(--c-tint); color: var(--c-tint-ink); }
+
+/* Receipt: two signed records */
+.o3-rh { margin: 0 0 10px; font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 700; color: var(--c-heading); }
+.o3-records { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-4); }
+.o3-rec { display: flex; gap: var(--sp-4); padding: var(--sp-4); border: 1px solid var(--c-line); border-radius: var(--radius-card); }
+.o3-rec__n { width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--c-success); color: #fff; font-weight: 700; }
+.o3-rec__body { flex: 1 1 auto; min-width: 0; }
+.o3-rec__body > * + * { margin-top: var(--sp-3); }
+.o3-rec__title { margin: 4px 0 0; font-size: var(--fs-lg); line-height: var(--lh-lg); font-weight: 700; color: var(--c-heading); }
+.o3-rec__desc { margin-bottom: 0; }
+.o3-rec__ticks { margin-bottom: 0; }
+.o3-rec__esign { display: flex; gap: var(--sp-2); align-items: flex-start; margin: var(--sp-4) 0 0; color: var(--c-ink); }
+.o3-rec__esign > .i { margin-top: 4px; color: var(--c-success); flex: none; }
+[data-viewport="mobile"] .o3-rec { padding: var(--sp-3); gap: var(--sp-3); }
+[data-viewport="mobile"] .o3-rec__n { width: 28px; height: 28px; }
+
+/* Reviewer-only placeholder inside dialogs */
+.dlg__body .dc-confirm { margin-top: var(--sp-3); }
+.dlg__body .ticks { margin: var(--sp-3) 0; }
+
+/* Step 0: lighter E-SIGN list (rows, not nested cards) */
+.o3-esign .esign-list { gap: 0; }
+.o3-esign .esign-list li { padding: 12px 0; border: 0; border-top: 1px solid var(--c-line-soft); border-radius: 0; background: transparent; }
+.o3-esign .esign-list li:first-child { border-top: 0; padding-top: 4px; }
+.o3-done > .actions { margin-left: auto; }
+[data-viewport="mobile"] .o3-done > .actions { margin-left: 0; }

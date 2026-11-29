@@ -1,0 +1,115 @@
+/* Option 4: Streamlined but complete. Tokens only. */
+
+/* ---------- Shared bits ---------- */
+.o4-h1 { margin: 12px 0 0; }
+.o4-h1--flush { margin-top: 0; }
+.o4-h1__sub { font-weight: var(--fw-body); color: var(--c-ink-2); font-size: 0.72em; white-space: nowrap; }
+.o4-lede { margin: 8px 0 0; color: var(--c-ink); }
+.o4-m0 { margin: 0; }
+.o4-center { justify-content: center; }
+.o4-why-row { display: flex; align-items: center; gap: 8px; margin: 0; }
+.o4-why-row .why-link { margin: 0; }
+
+/* Actions (inline at the end of the page; there is no footer bar) */
+.o4-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }
+[data-viewport="mobile"] .o4-actions { flex-direction: column-reverse; align-items: stretch; }
+[data-viewport="mobile"] .o4-actions .btn { width: 100%; }
+
+/* ---------- One long page (round 2): the product fills the window like a
+   web page; no fixed-height modal, no sticky footer, no scroll-box panes. ---------- */
+.pm { height: 100%; width: min(1040px, 100%); }
+.stage > .stage__canvas { padding-bottom: 0; }
+.stage__canvas .pm { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+[data-viewport="mobile"] .pm { height: auto; width: 100%; }
+.o4-top .o4-h1 { margin-top: 12px; }
+.stack > .facts { margin-top: 8px; }
+.facts .why-link { margin-left: 4px; }
+.facts dd .link { margin-left: 4px; }
+.o4-h2 { margin: 0; }
+.o4-docs { display: flex; flex-direction: column; gap: 16px; }
+.o4-docs .doc-card + .doc-card { margin-top: 0; }
+
+/* Accordion header: the whole document head is one button */
+.o4-card__h { margin: 0; font: inherit; }
+.o4-card__toggle { width: 100%; display: flex; align-items: center; gap: 14px; padding: 18px 20px; border: 0; border-bottom: 1px solid var(--c-line); background: var(--c-surface-2); color: inherit; text-align: left; cursor: pointer; font: inherit; }
+.o4-card__toggle:hover { background: var(--c-surface-3, var(--c-surface-2)); }
+.o4-card__toggle:focus-visible { outline: none; box-shadow: inset var(--focus-ring); }
+.o4-card__titles { display: flex; flex-direction: column; gap: 2px; }
+.o4-card__titles .doc-card__sub { color: var(--c-ink-2); }
+.o4-card__chev { flex: none; display: grid; place-items: center; width: 32px; height: 32px; color: var(--c-ink-2); transition: transform var(--dur) var(--ease); }
+.o4-card[data-card="collapsed"] .o4-card__chev { transform: rotate(-90deg); }
+.o4-card[data-card="collapsed"] .o4-card__toggle { border-bottom-color: var(--c-line-soft); }
+[data-viewport="mobile"] .o4-card__toggle { padding: 16px; gap: 12px; flex-wrap: wrap; }
+[data-viewport="mobile"] .o4-card__titles { flex: 1 1 calc(100% - 92px); }
+[data-viewport="mobile"] .o4-card__status { order: 3; margin-left: 44px; }
+[data-viewport="mobile"] .o4-card__status:empty { display: none; }
+
+.o4-rv-head { display: flex; align-items: center; margin-top: 8px; padding-top: 24px; border-top: 1px solid var(--c-line-soft); justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
+.o4-count { flex: none; margin: 0; padding: 6px 14px; border-radius: var(--radius-pill); background: var(--c-surface-2); color: var(--c-ink); border: 1px solid var(--c-line); white-space: nowrap; }
+.o4-count b { font-weight: 700; }
+.o4-count.is-done { background: var(--c-success-surface); color: var(--c-success); border-color: transparent; }
+
+.o4-card { box-shadow: none; transition: border-color var(--dur) var(--ease); }
+.o4-card__titles { flex: 1 1 auto; min-width: 0; }
+.o4-card__status { flex: none; display: flex; align-items: center; gap: 12px; }
+.o4-chip-todo { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: var(--radius-pill); border: 1px solid var(--c-line-strong); color: var(--c-ink-2); font-size: var(--fs-sm); line-height: 20px; white-space: nowrap; background: var(--c-surface); }
+.o4-card__status .chip--success { white-space: nowrap; }
+.o4-card__tick { display: none; }
+.o4-card.is-agreed .o4-card__letter { background: var(--c-success); color: var(--c-surface); }
+.o4-card.is-agreed .o4-card__l { display: none; }
+.o4-card.is-agreed .o4-card__tick { display: block; }
+.o4-card[data-card="collapsed"] { border-color: var(--c-line); }
+
+/* Quiet document text at body size */
+.o4-doc { color: var(--c-ink); }
+.o4-doc > * + * { margin-top: 16px; }
+.o4-doc__sec + .o4-doc__sec { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--c-line-soft); }
+.o4-doc__h { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin: 0 0 8px; font-family: var(--font-body); font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 700; color: var(--c-heading); letter-spacing: var(--tracking-body); }
+.o4-doc__h .why-link { margin-left: 0; font-weight: var(--fw-body); }
+.o4-doc__sec--data p { padding: 12px 16px; border-left: 3px solid var(--c-primary); background: var(--c-surface-2); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.o4-doc__link { margin-top: 4px; }
+.o4-doc .dc-confirm { margin-top: 12px; }
+.o4-flag code { font-size: 12px; }
+
+/* Checkbox directly below the card's own text */
+.o4-cc { background: var(--c-surface); }
+.o4-cc .cc__title { font-weight: 700; }
+.doc-card .o4-cc:has(.cc__input:checked) { background: var(--c-selected-surface); }
+.o4-card:has(.is-error) { border-color: var(--c-error); }
+.o4-docsig { padding: 16px 20px 20px; border-top: 1px solid var(--c-line-soft); background: var(--c-surface); }
+.o4-docsig .sig__hint { margin-top: 6px; }
+[data-viewport="mobile"] .o4-docsig { padding: 14px 16px 16px; }
+
+/* Signature block */
+.o4-sign { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 24px; border: 1px solid var(--c-line); border-radius: var(--radius-card); background: var(--c-surface-2); }
+.o4-sign__per { margin: 0; color: var(--c-ink); }
+.o4-sign .o4-actions { padding-top: 4px; }
+.o4-sign__note { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0; color: var(--c-ink); font-weight: var(--fw-medium); }
+.o4-sign__note .i { margin-top: 4px; color: var(--c-link); flex: none; }
+.o4-sign__aside { margin: 0; }
+[data-viewport="mobile"] .o4-sign { padding: 16px; }
+
+/* Error summary: inline, directly above the Sign button */
+.o4-summary { margin: 0; }
+.o4-summary .err-summary__list { margin-top: 4px; }
+
+/* ---------- Receipt ---------- */
+.o4-rh { margin: 0 0 10px; font-family: var(--font-body); font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 700; color: var(--c-heading); letter-spacing: var(--tracking-body); }
+.o4-receipt .receipt__title { margin: 0; }
+.o4-receipt__view { margin: 12px 0 0; }
+.o4-receipt__end { display: flex; justify-content: flex-end; }
+[data-viewport="mobile"] .o4-receipt__end .btn { width: 100%; }
+.o4-receipt .why-link { margin-left: 4px; }
+
+/* ---------- Declined ---------- */
+.o4-declined { text-align: center; padding-top: 32px; }
+.o4-declined__icon { margin: 0 auto; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--c-surface-2); color: var(--c-ink-2); }
+
+/* ---------- Notes ---------- */
+.o4-metrics { grid-template-columns: repeat(2, 1fr); }
+
+@media (prefers-reduced-motion: reduce) { .o4-card { transition: none; } }
+
+/* Reviewer toolbar: shorter toggle labels in narrow windows */
+.o4-short { display: none; }
+@media (max-width: 640px) { .o4-long { display: none; } .o4-short { display: inline; } }

@@ -1,0 +1,137 @@
+/* Option 2: Two permissions. Option-specific layout, tokens only. */
+
+/* ---------- Co-brand E-SIGN chip (collapsed acknowledgement) ---------- */
+.esign-chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px 4px 8px;
+  border: 1px solid transparent; border-radius: var(--radius-pill);
+  background: var(--c-success-surface); color: var(--c-success);
+  font: inherit; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0; cursor: pointer; white-space: nowrap;
+}
+.esign-chip:hover { border-color: var(--c-success); }
+.esign-chip .i { stroke-width: 3; }
+
+/* ---------- E-SIGN pre-step ---------- */
+.o2-eyebrow { margin: 16px 0 4px; }
+.o2-muted { color: var(--c-ink-2); }
+.o2-preview { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.o2-preview li { display: flex; gap: 12px; align-items: flex-start; }
+.o2-preview__n {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--c-tint); color: var(--c-tint-ink); font-weight: 700; font-size: 15px; line-height: 1;
+}
+.o2-esign { border: 1px solid var(--c-line); border-radius: var(--radius-card); background: var(--c-surface); overflow: hidden; }
+.o2-esign__head { display: flex; gap: 12px; align-items: center; padding: 16px 20px; background: var(--c-surface-2); border-bottom: 1px solid var(--c-line); }
+.o2-esign__icon { flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--c-tint); color: var(--c-tint-ink); }
+.o2-esign__title { margin: 0; }
+.o2-esign__sub { margin: 0; color: var(--c-ink-2); }
+.o2-esign__body { padding: 8px 20px 4px; }
+.o2-esign__body .esign-list { margin: 0; }
+.o2-esign__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 20px 16px; border-top: 1px solid var(--c-line); }
+.o2-esign-actions { justify-content: flex-end; }
+[data-viewport="mobile"] .o2-esign-actions { flex-direction: column-reverse; align-items: stretch; }
+[data-viewport="mobile"] .o2-esign-actions .btn { width: 100%; }
+[data-viewport="mobile"] .o2-esign__head, [data-viewport="mobile"] .o2-esign__body, [data-viewport="mobile"] .o2-esign__foot { padding-left: 16px; padding-right: 16px; }
+
+/* ---------- Main ---------- */
+.o2-head { margin-bottom: 24px; }
+.o2-head .lede { margin-top: 8px; }
+
+.perm {
+  border: 1px solid var(--c-line-strong); border-radius: var(--radius-card); background: var(--c-surface);
+  overflow: hidden; scroll-margin-top: 16px;
+}
+.perm + .perm { margin-top: 20px; }
+.perm:has(.cc__input[aria-invalid="true"]) { border-color: var(--c-error); box-shadow: 0 0 0 1px var(--c-error); }
+.perm__head { display: flex; gap: 14px; align-items: flex-start; padding: 20px 20px 0; }
+.perm__num {
+  flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--c-primary); color: var(--c-primary-ink); font-weight: 700; font-size: 16px; line-height: 1;
+}
+.perm__eyebrow { margin: 0 0 2px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--c-ink-2); }
+.perm__title {
+  margin: 0; font-family: var(--font-display); font-weight: var(--fw-display); color: var(--c-heading);
+  font-size: var(--fs-h5); line-height: var(--lh-h5); letter-spacing: var(--tracking-display);
+}
+.perm__body { padding: 14px 20px 20px 66px; display: grid; gap: 16px; }
+.perm__intro { margin: 0; color: var(--c-ink); }
+.perm__terms .terms { margin: 0; }
+.perm__more { display: grid; gap: 12px; }
+.perm__check.cc { border-top: 1px solid var(--c-line); }
+.perm__check .cc__title { font-weight: var(--fw-strong); }
+[data-viewport="mobile"] .perm__head { padding: 16px 16px 0; gap: 12px; }
+[data-viewport="mobile"] .perm__body { padding: 12px 16px 16px; }
+
+/* Link rows (open a modal / half-sheet) */
+.o2-linkrow {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: var(--tap); padding: 12px 14px; text-align: left;
+  border: 1px solid var(--c-line); border-radius: var(--radius-card); background: var(--c-surface); color: var(--c-ink); font: inherit; cursor: pointer;
+}
+.o2-linkrow:hover { border-color: var(--c-primary-border); background: var(--c-tint); }
+.o2-linkrow__icon { flex: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--c-tint); color: var(--c-tint-ink); }
+.o2-linkrow__text { flex: 1 1 auto; min-width: 0; }
+.o2-linkrow__title { display: block; font-weight: 700; color: var(--c-link); }
+.o2-linkrow__sub { display: block; color: var(--c-ink-2); }
+.o2-linkrow > .i:last-child { flex: none; color: var(--c-link); }
+
+/* Caution (verbatim further-use sentence) */
+.o2-caution { margin: 0; }
+.o2-caution__label { font-weight: 700; color: var(--c-heading); }
+.o2-legal__print { margin: 16px 0 0; }
+
+/* Below the cards */
+.o2-duration {
+  display: flex; gap: 14px; align-items: flex-start; margin-top: 20px; padding: 16px 20px;
+  border-radius: var(--radius-card); background: var(--c-accent-surface); border: 1px solid var(--c-accent-line);
+}
+.o2-duration__icon { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--c-surface); color: var(--c-heading); }
+.o2-duration__title { margin: 0 0 4px; }
+.o2-duration p { margin: 0; }
+[data-viewport="mobile"] .o2-duration { padding: 14px 16px; gap: 12px; }
+
+.o2-after { margin-top: 20px; display: grid; gap: 16px; }
+.o2-tigta { margin: 0; display: flex; gap: 10px; align-items: flex-start; color: var(--c-ink-2); }
+.o2-tigta .i { flex: none; margin-top: 4px; color: var(--c-ink-2); }
+/* On mobile the block sits after the sign bar inside .pm__body */
+[data-viewport="mobile"] .pm__body > .o2-after { margin: 0; padding: 4px 20px 32px; }
+
+/* Receipt / declined */
+.o2-p0 { margin: 0; }
+.o2-declined { text-align: center; padding-top: 32px; }
+.o2-declined__icon { margin: 0 auto; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--c-surface-2); color: var(--c-ink-2); }
+.o2-center { justify-content: center; }
+
+/* Notes */
+.o2-note-small { font-size: 13px; line-height: 18px; }
+
+/* Compact E-SIGN list on the pre-step (same verbatim text, tighter layout) */
+.o2-esign__body .esign-list { gap: 0; }
+.o2-esign__body .esign-list li { padding: 10px 0; border: 0; border-radius: 0; background: transparent; }
+.o2-esign__body .esign-list li + li { border-top: 1px solid var(--c-line); }
+.o2-esign__body .esign-list b { display: inline; }
+.o2-esign__body .esign-list b::after { content: ": "; }
+.o2-esign__body .esign-list p { display: inline; margin: 0; }
+#main-screen > .err-summary { margin-bottom: 24px; }
+
+/* ---------- Round 2 (§0c.2): a page of centred cards, not a modal ----------
+   LifeLock onboarding/activation style (patterns §2.1): the brand bar becomes
+   the page header, each permission is its own centred card on the page
+   background, and the member signs inline on a short confirmation card.
+   No sticky footer, no scroll box. */
+.host { display: none; }
+.stage__canvas { background: var(--c-page); }
+[data-viewport="mobile"] .device { background: var(--c-page); }
+.pm { width: 100%; max-width: none; background: transparent; box-shadow: none; border-radius: 0; }
+.pm__brandbar { border-radius: var(--radius-lg, 12px); }
+.pm__cobrand { background: transparent; border-bottom: 0; justify-content: center; }
+.pm__inner { max-width: 680px; }
+.o2-head { text-align: center; }
+.o2-head .pill-verified { margin: 0 auto 8px; }
+.perm { background: var(--c-surface); box-shadow: 0 2px 10px rgba(0, 40, 60, 0.06); }
+.o2-confirm { margin-top: 20px; border-color: var(--c-heading); }
+.o2-when { margin: 0; display: grid; gap: 8px; }
+.o2-when > div { display: grid; grid-template-columns: 88px 1fr; gap: 12px; }
+.o2-when dt { font-weight: var(--fw-strong); color: var(--c-heading); }
+.o2-when dd { margin: 0; }
+.o2-confirm .sign-row__bar { padding-top: 4px; }
+[data-viewport="mobile"] .perm__body { padding-left: 20px; }
+[data-viewport="mobile"] .pm__brandbar { border-radius: 0; }
