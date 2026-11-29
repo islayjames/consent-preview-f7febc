@@ -29,8 +29,7 @@
     ['Sharing', 'Tax Guardian sends Gen Digital Inc. (LifeLock) alerts about what it finds in your IRS records, which can include record details such as a changed address or an unfamiliar employer.', 'gen', 'Sharing'],
     ['Purpose', kt.purpose.value, 'gen', 'Purpose'],
     ['Limits', 'Read-only. Tax Guardian can\'t file or change anything with the IRS.', 'read-only', 'Limits'],
-    ['How long', kt.duration.value, 'duration', 'How long'],
-    ['To stop', kt.revoke.value, 'revoke', 'To stop']
+    ['How long', kt.duration.value, 'duration', 'How long']
   ];
   $('#o4-facts').innerHTML = facts.map(function (r) {
     return '<div class="facts__row"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + ' ' + why(r[2], r[3]) + (r[4] || '') + '</dd></div>';
@@ -53,8 +52,7 @@
     '<section class="o4-doc__sec">' + h('How long this lasts', 'duration', 'How long') + blocks(dur) + '</section>';
   var rec = section('recipients').blocks;
   $('#doc-c-body').innerHTML =
-    '<section class="o4-doc__sec">' + h('Who receives it, and why', 'gen', 'Recipient') + blocks([rec[0], rec[1]]) +
-      '<p class="o4-doc__link"><button type="button" class="link" data-open="why-lifelock">Why LifeLock needs this</button></p></section>' +
+    '<section class="o4-doc__sec">' + h('Who receives it, and why', 'gen', 'Recipient') + blocks([rec[0], rec[1]]) + '</section>' +
     '<section class="o4-doc__sec o4-doc__sec--data">' + h('Information disclosed, for tax years 2025 through 2029', 'data', 'Information disclosed') + blocks([rec[2]]) + '</section>' +
     '<section class="o4-doc__sec o4-doc__sec--notice">' + h('Federal notice', 'legal', 'Federal notice') + paras(RP.disclose.paragraphs) + revFlag() + '</section>' +
     '<section class="o4-doc__sec">' + h('If you think your information was misused', 'rights', 'Your rights') + paras(RP.tigta.paragraphs) + '</section>' +
@@ -296,7 +294,7 @@
   }
   function refreshMetrics() {
     var page = $('#scr-review');
-    $('#m-w-top').textContent = String(words([$('.o4-top'), $('#o4-facts'), $('[data-render="details-entry"]')]));
+    $('#m-w-top').textContent = String(words([$('.o4-top'), $('#o4-facts')]));
     $('#m-w-review').textContent = String(words([page], function (cl) {
       $$('[data-card-content]', cl).forEach(function (x) { x.hidden = false; });
       $$('[data-status-chip]', cl).forEach(function (x) { x.innerHTML = ''; });

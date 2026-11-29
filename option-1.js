@@ -38,7 +38,7 @@
         '<li>Once it\'s processed, Tax Guardian starts checking your records, and LifeLock alerts you if something needs your attention.</li>' +
       '</ul></div>' +
       '<div class="receipt__section"><h2 class="h4">Change your mind</h2><p class="body" style="margin:0">You can revoke your consent at any time in the LifeLock app. [GEN TO CONFIRM: menu path, e.g. Settings &gt; Tax monitoring.]</p></div>' +
-      '<div class="receipt__section"><div data-render-late="details-entry"></div></div>' +
+      
       '<div class="actions"><button type="button" class="btn btn--primary" id="done">Back to dashboard</button></div>' +
     '</article>';
   Kit.resolveAssets(document.getElementById('receipt-view'));

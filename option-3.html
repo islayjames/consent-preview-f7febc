@@ -121,7 +121,6 @@
             </div>
           </div>
 
-                <div data-render="details-entry" data-section="form"></div>
               </div>
             </div>
 
@@ -143,7 +142,6 @@
                 <section class="o3-terms" aria-labelledby="o3-terms-t">
                   <h2 class="h4" id="o3-terms-t">What you're agreeing to</h2>
                   <div data-render="key-terms"></div>
-                  <div class="callout"><svg class="i" aria-hidden="true"><use href="#i-alert"></use></svg><p id="o3-further-use"></p></div>
                 </section>
 
                 <fieldset class="o3-choices">
@@ -169,37 +167,22 @@
                 </fieldset>
 
                 <div class="o3-more">
-                  <button type="button" class="btn btn--secondary btn--sm" data-open="why-lifelock"><svg class="i" aria-hidden="true"><use href="#i-info"></use></svg>Why does LifeLock need this?</button>
-                  <button type="button" class="btn btn--secondary btn--sm" data-open="consent"><svg class="i" aria-hidden="true"><use href="#i-file"></use></svg>Read the full consent</button>
+                  <button type="button" class="btn btn--secondary btn--sm" data-open="consent"><svg class="i" aria-hidden="true"><use href="#i-file"></use></svg>Full consent and details</button>
                 </div>
 
                 <!-- Round 2 (§0c.2): signature inline at the end of the step, in page flow -->
                 <div class="o3-signblock stack stack-md">
             <div class="alert alert--error" id="fail2" role="alert" hidden><svg class="i" aria-hidden="true"><use href="#i-alert"></use></svg><div><p class="alert__title">Sharing consent wasn't signed</p><p class="alert__body"><span data-msg-network></span> Your Form 8821 is still signed.</p></div></div>
             <div class="sign-row">
-              <div class="sig" data-signature>
-                <div class="sig__head">
-                  <label class="sig__label" for="sig2">Type your full legal name to sign this consent</label>
-                  <span class="sig__date">Date <b><time data-sig-date></time></b></span>
-                </div>
-                <div class="sig__box"><span class="sig__x" aria-hidden="true">×</span>
-                  <input class="sig__input" id="sig2" type="text" aria-describedby="sig2-hint"></div>
-                <p class="field-error" hidden></p>
-                <p class="sig__hint" id="sig2-hint">This is a separate signature from Form 8821. Your typed name is your electronic signature, with the same legal effect as signing on paper.</p>
-              </div>
               <div class="sign-row__bar">
                 <button type="button" class="btn btn--quiet btn--sm" id="back2"><svg class="i" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Back</button>
                 <div class="actions actions--inline">
                   <button type="button" class="btn btn--secondary" data-dialog-open="dlg-not-now">Not now</button>
-                  <button type="button" class="btn btn--primary" id="sign2"><span class="spinner" aria-hidden="true"></span><span class="btn__label">Sign and turn on alerts</span></button>
+                  <button type="button" class="btn btn--primary" id="sign2"><span class="spinner" aria-hidden="true"></span><span class="btn__label">Agree and turn on alerts</span></button>
                 </div>
               </div>
             </div>
           </div>
-
-                <p class="o3-rights"><svg class="i" aria-hidden="true"><use href="#i-landmark"></use></svg><span>Think your tax information was used or shared without your permission? Contact the Treasury Inspector General for Tax Administration (TIGTA) at <a class="link" href="tel:18003664484">1-800-366-4484</a> or <a class="link" href="mailto:complaints@tigta.treas.gov">complaints@tigta.treas.gov</a>. <button type="button" class="why-link" data-details="rights" aria-label="More about your rights" title="More about your rights"><svg class="i" aria-hidden="true"><use href="#i-info"></use></svg></button></span></p>
-
-                <div data-render="details-entry" data-section="gen"></div>
               </div>
             </div>
 

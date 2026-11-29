@@ -18,7 +18,6 @@
   $$('[data-persona]').forEach(function (n) { n.textContent = f.persona.name; });
   $$('[data-date]').forEach(function (n) { n.textContent = f.date; });
   $$('[data-msg-network]').forEach(function (n) { n.textContent = C.ui.errors.network; });
-  $('#o3-further-use').textContent = C.whyLifeLock.caution;
   $('#dlg-not-now [data-nn="none"] .body').textContent = C.ui.notNow.body;
 
   /* ---------- receipt ---------- */
@@ -92,7 +91,7 @@
     ['#fail1', '#fail2'].forEach(function (s) { $(s).hidden = true; });
     var b1 = $('#sign1 .btn__label'), b2 = $('#sign2 .btn__label');
     if (b1 && !$('#sign1').hasAttribute('data-kit-label')) b1.textContent = 'Sign and continue';
-    if (b2 && !$('#sign2').hasAttribute('data-kit-label')) b2.textContent = 'Sign and turn on alerts';
+    if (b2 && !$('#sign2').hasAttribute('data-kit-label')) b2.textContent = 'Agree and turn on alerts';
   }
 
   function showFailure(n) {
@@ -113,7 +112,7 @@
         { input: '#c-use', message: 'Check this box to let Tax Guardian, LLC use your tax information for alerts, or choose Not now.' },
         { input: '#c-share', message: 'Check this box to share with Gen Digital Inc. (LifeLock), or choose Not now.' }
       ],
-      signature: '#sig2', summary: '#o3-sum2'
+      summary: '#o3-sum2'   /* round 4: no second signature; checking the boxes and clicking is the consent */
     }, o || {}));
   }
 
@@ -150,7 +149,7 @@
       if (failNext) { showFailure(2); return; }
       Kit.setBusy(Kit.product(), false, { button: '#sign2' });
       Kit.go('receipt');
-      Kit.toast(C.ui.toastSigned);
+      Kit.toast('Done. IRS Tax Monitoring is turning on.');
     }, 1400);
   });
 
@@ -169,7 +168,7 @@
 
   /* ---------- reviewer-state fillers ---------- */
   function fill1() { $('#c-8821').checked = true; Kit.signature.set('#sig1', f.persona.name); }
-  function fill2() { $('#c-use').checked = true; $('#c-share').checked = true; Kit.signature.set('#sig2', f.persona.name); }
+  function fill2() { $('#c-use').checked = true; $('#c-share').checked = true; }
   function at2() { setSigned1(true); }
   function signing(n) {
     Kit.setBusy(Kit.product(), true, { button: '#sign' + n, label: n === 1 ? 'Signing Form 8821…' : undefined });
@@ -226,7 +225,7 @@
       { id: 's1-details', label: '1.x Details center: Form 8821', group: S1, view: 'step1', enter: function () { Kit.openDetails('form'); } },
 
       { id: 's2', label: '2.1 Initial', group: S2, view: 'step2', enter: at2 },
-      { id: 's2-progress', label: '2.2 In progress', group: S2, view: 'step2', enter: function () { at2(); $('#c-use').checked = true; Kit.signature.set('#sig2', f.persona.name); } },
+      { id: 's2-progress', label: '2.2 In progress', group: S2, view: 'step2', enter: function () { at2(); $('#c-use').checked = true; } },
       { id: 's2-error', label: '2.3 Validation error', group: S2, view: 'step2', enter: function () { at2(); $('#c-use').checked = true; v2({ focus: false }); Kit.scrollTo($('#o3-sum2'), 'start'); } },
       { id: 's2-expanded', label: '2.4 Details expanded', group: S2, view: 'step2', enter: function () { at2(); Kit.expander.openAll('#o3-step2'); Kit.scrollTo($('#o3-step2 .o3-more'), 'start'); } },
       { id: 's2-why', label: '2.5 Why does LifeLock need this? (half-sheet)', group: S2, view: 'step2', enter: function () { at2(); Kit.openWhyLifeLock(); } },

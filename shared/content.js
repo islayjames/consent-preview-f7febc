@@ -504,8 +504,7 @@
     /* Reframed per §0b.5 (was: the consent's data list). DRAFT. */
     { details: 'gen', id: 'data', label: 'What', value: genData.sentence },
     { details: 'gen', id: 'purpose', label: 'Purpose', value: 'To monitor your IRS records for identity theft and fraud; send you alerts and reports; support enrollment, customer support and identity restoration; and keep those services secure.' },
-    { details: 'duration', id: 'duration', label: 'How long', value: 'Until November 28, 2029, or until you revoke your consent or cancel your LifeLock subscription.' },
-    { details: 'revoke', id: 'revoke', label: 'To stop', value: 'Revoke any time in the LifeLock app.' }
+    { details: 'duration', id: 'duration', label: 'How long', value: 'Until November 28, 2029, or until you revoke your consent (in the LifeLock app) or cancel your LifeLock subscription.' }
   ];
 
 
